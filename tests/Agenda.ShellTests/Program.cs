@@ -50,6 +50,15 @@ var checks = new (string Name, Action Body)[]
         Equal(new NativePoint(-1920, 40), ShellGeometry.PlaceFlyout(
             new NativeRect(-1920, 40, 0, 1040), new NativeRect(-1920, 0, 0, 1080), 2200, 1300, 8))),
 
+    ("top-edge resizing keeps the bottom and width fixed within the work area", () =>
+    {
+        var bounds = new NativeRect(-500, 300, -100, 1032);
+        Equal(bounds with { Top = 200 }, ShellGeometry.ResizeFlyoutTop(bounds, -100, 40, 600));
+        Equal(bounds with { Top = 40 }, ShellGeometry.ResizeFlyoutTop(bounds, -400, 40, 600));
+        Equal(bounds with { Top = 432 }, ShellGeometry.ResizeFlyoutTop(bounds, 200, 40, 600));
+        Equal(bounds with { Top = 40 }, ShellGeometry.ResizeFlyoutTop(bounds, 200, 40, 1100));
+    }),
+
     ("DIP dimensions round at target monitor DPI", () =>
     {
         Equal(588, ShellGeometry.DipsToPixels(392, 144));
@@ -172,6 +181,11 @@ static int RunNativeSmokeProbe()
         Equal(IntPtr.Size==8?40:28,Marshal.SizeOf<NativeMethods.NotifyIconIdentifier>());
         _=shell.IsTrayInteraction; // Exercise the native icon-bounds query and input-state interop.
         shell.PositionFlyout(392, 620);
+        True(NativeMethods.GetWindowRect(window, out var initial));
+        var resize = new FlyoutTopResize(window, initial.ToNative(), initial.Top, initial.Top - 32, 96, 1);
+        resize.MoveEdge(initial.Top - 24);
+        True(NativeMethods.GetWindowRect(window, out var resized));
+        Equal(initial.ToNative() with { Top = initial.Top - 24 }, resized.ToNative());
         shell.Show();
         shell.Hide();
         shell.SetClockIntegration(true);

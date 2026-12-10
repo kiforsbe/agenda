@@ -8,8 +8,8 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for component/runtime boundaries.
 Initialize the external tooling with `git submodule update --init --recursive`,
 or clone Agenda using `--recurse-submodules`. Packaging and verification fail
 early with initialization instructions when it is missing. The submodule at
-external/winbuildtools is pinned to `v0.2.0`, commit
-`99d60cf6f0ef4b823f55237e664fc02684bb001d`; this tool version is independent
+external/winbuildtools is pinned to `v0.5.0`, commit
+`bdcc64f1afc515a4676f75da1a6a8eb473b032a5`; this tool version is independent
 of Agenda's application version. Builds never fetch or follow a moving branch.
 
 ```powershell
@@ -52,9 +52,22 @@ assertion that uncommitted source matches that commit. Release builds should be
 made from a clean reviewed revision.
 
 Both formats are unsigned by default. Packaging never creates signing keys,
-exports certificates or imports trust. MSI installs under Program Files and uses
-a Start-menu shortcut; close Agenda before maintenance. Uninstall preserves
+exports certificates or imports trust. MSI offers Just me (default) or All users
+and a Start-menu shortcut; close Agenda before maintenance. Uninstall preserves
 per-user data, and normal app launch does not elevate the application.
+
+MSI uses the compact native wizard with Agenda's icon, fixed installation folders
+and a checked Launch checkbox on successful full-UI install/update; users may
+clear it. Restart Manager is explicitly disabled until Agenda handles native
+shutdown messages and running-app servicing is validated. Close Agenda first.
+For an existing machine installation, select All users when updating; Just me
+does not migrate or remove it. Changing scope requires uninstalling the old
+installation first. Architecture-specific `Agenda (x64)` / `Agenda (arm64)`
+application and Start-menu folders and all released v1 persistent identities
+are preserved by the product adapter's resolved v2 configuration beside the
+installer output. Basic/silent deployment uses standard MSI scope properties;
+see the pinned tooling's scope contract. Rebuild packages to get the new wizard;
+previously generated/cached installers retain their original behavior.
 
 Select a certificate explicitly, matching Procsight's thumbprint workflow:
 

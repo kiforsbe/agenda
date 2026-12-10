@@ -27,6 +27,12 @@ internal static class ShellGeometry
     internal static int DipsToPixels(int dips, uint dpi) =>
         checked((int)Math.Round(dips * dpi / 96d, MidpointRounding.AwayFromZero));
 
+    internal static NativeRect ResizeFlyoutTop(NativeRect bounds, int pointerDelta, int workAreaTop, int minimumHeight)
+    {
+        var maximumTop = Math.Max(workAreaTop, bounds.Bottom - minimumHeight);
+        return bounds with { Top = Math.Clamp(bounds.Top + pointerDelta, workAreaTop, maximumTop) };
+    }
+
     internal static NativePoint PlaceFlyout(
         NativeRect workArea,
         NativeRect monitorArea,

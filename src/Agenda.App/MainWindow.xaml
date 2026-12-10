@@ -23,10 +23,10 @@
     <Grid x:Name="AgendaPanel" Grid.Row="3" Background="{ThemeResource LayerFillColorDefaultBrush}" Padding="16,8,16,4" RowSpacing="8">
      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="18"/></Grid.RowDefinitions>
      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-      <TextBlock x:Name="SelectedDateText" FontWeight="SemiBold" VerticalAlignment="Center"/>
-      <Button Grid.Column="1" Click="PreviousDay_Click" AutomationProperties.Name="Previous day" ToolTipService.ToolTip="Previous day" Width="32" MinWidth="0" Padding="6" Background="Transparent" BorderThickness="0"><FontIcon Glyph="&#xE76B;" FontSize="12"/></Button>
+      <TextBlock x:Name="SelectedDateText" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+      <Button x:Name="PreviousSelectionButton" Grid.Column="1" Click="PreviousSelection_Click" AutomationProperties.Name="Previous day" ToolTipService.ToolTip="Previous day" Width="32" MinWidth="0" Padding="6" Background="Transparent" BorderThickness="0"><FontIcon Glyph="&#xE76B;" FontSize="12"/></Button>
       <Button Grid.Column="2" Content="Today" Click="Today_Click" Background="Transparent" BorderThickness="0"/>
-      <Button Grid.Column="3" Click="NextDay_Click" AutomationProperties.Name="Next day" ToolTipService.ToolTip="Next day" Width="32" MinWidth="0" Padding="6" Background="Transparent" BorderThickness="0"><FontIcon Glyph="&#xE76C;" FontSize="12"/></Button>
+      <Button x:Name="NextSelectionButton" Grid.Column="3" Click="NextSelection_Click" AutomationProperties.Name="Next day" ToolTipService.ToolTip="Next day" Width="32" MinWidth="0" Padding="6" Background="Transparent" BorderThickness="0"><FontIcon Glyph="&#xE76C;" FontSize="12"/></Button>
      </Grid>
      <ScrollViewer x:Name="AgendaScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" VerticalScrollMode="Enabled" ViewChanged="AgendaScroll_ViewChanged" SizeChanged="AgendaScroll_SizeChanged" AutomationProperties.Name="Events for selected day">
       <StackPanel SizeChanged="AgendaScroll_SizeChanged">

@@ -17,6 +17,24 @@ Check("Swedish regional week agrees with ISO at year rollover", () => Equal(1,Ca
 Check("Multi-day event appears on each overlapping local day", () => { var e = new CalendarEvent("1","c","Trip",new(2026,9,9,23,0,0,TimeSpan.Zero),new(2026,9,11,0,0,0,TimeSpan.Zero),false,""); Equal(true,CalendarMath.OccursOn(e,new(2026,9,10),TimeZoneInfo.Utc)); Equal(false,CalendarMath.OccursOn(e,new(2026,9,11),TimeZoneInfo.Utc)); });
 Check("All-day event end date is exclusive regardless of timezone", () => { var e=new CalendarEvent("1","c","Day",DateTimeOffset.MinValue,DateTimeOffset.MinValue,true,"",AllDayStart:new(2026,9,9),AllDayEnd:new(2026,9,10)); Equal(true,CalendarMath.OccursOn(e,new(2026,9,9),TimeZoneInfo.Utc)); Equal(false,CalendarMath.OccursOn(e,new(2026,9,10),TimeZoneInfo.Utc)); });
 Check("Local event date uses selected timezone", () => { var e=new CalendarEvent("1","c","Call",new(2026,9,9,23,30,0,TimeSpan.Zero),new(2026,9,10,0,0,0,TimeSpan.Zero),false,""); Equal(true,CalendarMath.OccursOn(e,new(2026,9,10),TimeZoneInfo.CreateCustomTimeZone("test",TimeSpan.FromHours(2),"test","test"))); });
+Check("Selected week includes events on both sides of a month boundary", () => {
+    var week = CalendarMath.BuildMonth(new(2026,9,1), new CultureInfo("en-US"), true)[0];
+    var zone = TimeZoneInfo.CreateCustomTimeZone("UTC+2", TimeSpan.FromHours(2), "UTC+2", "UTC+2");
+    var timed = new CalendarEvent("1","c","Late meeting",new(2026,9,6,21,0,0,TimeSpan.Zero),new(2026,9,6,22,0,0,TimeSpan.Zero),false,"");
+    var allDay = new CalendarEvent("2","c","Holiday",DateTimeOffset.MinValue,DateTimeOffset.MinValue,true,"",AllDayStart:new(2026,8,31),AllDayEnd:new(2026,9,1));
+    Equal(true, CalendarMath.OccursDuring(timed, week.Days[0], week.Days[^1], zone));
+    Equal(true, CalendarMath.OccursDuring(allDay, week.Days[0], week.Days[^1], zone));
+    Equal(false, CalendarMath.OccursDuring(timed with { Start=timed.End, End=timed.End.AddHours(1) }, week.Days[0], week.Days[^1], zone));
+    Equal(false, CalendarMath.OccursDuring(allDay with { AllDayStart=new(2026,8,30), AllDayEnd=new(2026,8,31) }, week.Days[0], week.Days[^1], zone));
+});
+Check("Agenda day groups skip empty dates and include events already in progress", () => {
+    var days = new DateOnly[] { new(2026,9,1), new(2026,9,2), new(2026,9,3), new(2026,9,4) };
+    var trip = new CalendarEvent("trip","c","Trip",DateTimeOffset.MinValue,DateTimeOffset.MinValue,true,"",AllDayStart:new(2026,8,31),AllDayEnd:new(2026,9,3));
+    var call = new CalendarEvent("call","c","Call",new(2026,9,4,22,0,0,TimeSpan.Zero),new(2026,9,5,0,0,0,TimeSpan.Zero),false,"");
+    var groups = EventPresentation.GroupByDay([call, trip], days, TimeZoneInfo.Utc).ToArray();
+    Equal("2026-09-01:trip,2026-09-02:trip,2026-09-04:call", string.Join(",",
+        groups.Select(group => $"{group.Date:yyyy-MM-dd}:{string.Join("+", group.Events.Select(item => item.Id))}")));
+});
 Check("Persian regional New Year uses Persian week one", () => Equal(new WeekLabel(1405,1),CalendarMath.BuildMonth(new(2026,3,21),new CultureInfo("fa-IR"),false)[0].Week));
 Check("ISO override stays Gregorian in a Persian month", () => Equal(new WeekLabel(2026,12),CalendarMath.BuildMonth(new(2026,3,21),new CultureInfo("fa-IR"),true)[0].Week));
 Check("Feed colors avoid repeats until the palette is exhausted", () => {

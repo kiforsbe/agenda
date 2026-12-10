@@ -5,6 +5,7 @@ public sealed class AppSettings
 {
     public bool ShowWeekNumbers { get; set; } = true;
     public bool UseIsoWeeks { get; set; }
+    public int FlyoutExtraHeight { get; set; }
     public bool MeetingNotifications { get; set; }
     public List<int> ReminderMinutesBefore { get; set; } = [5];
     public string ReminderSound { get; set; } = "Default";

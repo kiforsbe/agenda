@@ -186,3 +186,33 @@ no published advisories; this is not a complete security assessment.
 Sources: https://github.com/kiforsbe/winbuildtools/tree/v0.3.0,
 https://github.com/kiforsbe/winbuildtools/security,
 https://github.com/kiforsbe/winbuildtools/blob/v0.3.0/docs/DEPENDENCIES.md.
+
+## winbuildtools v0.5.0 integration review (2026-10-25)
+
+The live upstream refs and [latest stable release](https://github.com/kiforsbe/winbuildtools/releases/tag/v0.5.0)
+resolve to `bdcc64f1afc515a4676f75da1a6a8eb473b032a5`, matching the VidVNC and
+ProcSight pins. Agenda upgrades from v0.3.0 to this immutable source-only gitlink.
+The [published MIT license](https://github.com/kiforsbe/winbuildtools/blob/v0.5.0/LICENSE)
+and standalone MSI license retain copyright/permission notice obligations;
+existing submodule attribution and notices remain. Platform components and
+Agenda's application payload retain their separate redistribution terms.
+
+Reviewed the intervening changelog, integration guide, dependency guidance and
+[public security page](https://github.com/kiforsbe/winbuildtools/security), which
+listed no published advisories. No deprecation or replacement is announced for
+this release; v1 remains supported and Agenda now resolves a v2 configuration
+to enable scope choice while preserving existing persistent identities/folders.
+Winbuildtools adds no NuGet, npm, PowerShell-module, Action or binary dependency,
+including no package transitive tree. Existing Windows/Installer, SDK, Git,
+PowerShell and .NET host prerequisites are not bundled or upgraded by this pin.
+Application lock files and runtime/package selections are unchanged; their prior
+review and documented compatibility exceptions remain separate. Audited restores
+still gate actual Agenda packaging. Public advisory absence is not a complete
+security assessment, including host servicing or unpublished issues.
+
+The upstream single-file cabinet inspection limitation does not describe Agenda's
+multi-file payload. Installed scope migration, elevated Finish launch, ICE,
+accessibility and native ARM64 runtime acceptance remain separate checks; a
+stable upstream release does not establish them. Agenda explicitly disables
+Restart Manager pending its own shutdown/lifecycle work, following ProcSight's
+policy, and continues to require closing the application before maintenance.

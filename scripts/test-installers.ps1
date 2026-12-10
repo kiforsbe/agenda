@@ -20,10 +20,30 @@ try {
     Rejected { & "$fixture/consumer/scripts/package.ps1" } 'git submodule update --init --recursive'
 
     $tools=Get-AgendaBuildToolsRoot $root
-    Check ((Get-Content "$tools/VERSION" -Raw).Trim() -eq '0.3.0') 'Build tools version stays separate from Agenda version.'
+    Check ((Get-Content "$tools/VERSION" -Raw).Trim() -eq '0.5.0') 'Build tools version stays separate from Agenda version.'
     $commit=(& git -C $tools rev-parse HEAD).Trim()
-    Check ($commit -eq '9a3bf8cf1d79d05946abbd020fe57ccec3d0ceb5') 'Exact v0.3.0 tool checkout.'
+    Check ($commit -eq 'bdcc64f1afc515a4676f75da1a6a8eb473b032a5') 'Exact v0.5.0 tool checkout.'
     Check (!(Test-Path "$root/tools/msi") -and !(Test-Path "$root/scripts/packaging/Msix.ps1")) 'Duplicate installer implementations removed.'
+
+    # Golden identities from the released v1 installer, independent of v2 tooling.
+    $null=New-Item -ItemType Directory -Path "$fixture/identity payload" -Force
+    Set-Content "$fixture/identity payload/Agenda.App.exe" 'synthetic identity input'
+    $identities=@{
+        x64=@('{9DD45745-B8B1-8A4B-BBAD-45FF57BD5125}','{27323106-C14F-8263-BF0A-E586604CD18E}','{CCF474A2-7EF5-8DF1-B0E1-20667E718D4E}')
+        ARM64=@('{96A905D2-C856-885F-8322-8B339316CEB5}','{34BE5636-3C0C-85A7-AAB4-D2626E449000}','{C7319C79-F0E7-8605-8265-DE766E0F962B}')
+    }
+    foreach($arch in @('x64','ARM64','X64','arm64')) {
+        $path="$fixture/resolved-$arch-$([guid]::NewGuid().ToString('N')).json"
+        New-AgendaMsiConfiguration -Root $root -PayloadDirectory "$fixture/identity payload" -Version 0.5.0 -Architecture $arch -Path $path
+        $config=Get-Content $path -Raw | ConvertFrom-Json -AsHashtable
+        Check ($config.schemaVersion -eq 2 -and $config.architecture -eq $arch) 'Resolved v2 architecture.'
+        Check ($config.architecture -cin @('x64','ARM64')) 'Case-insensitive public arguments resolve to the canonical schema architecture.'
+        Check ($config.product.upgradeCode -ceq $identities[$arch][0] -and $config.product.productCode -ceq $identities[$arch][1] -and $config.components['Agenda.App.exe'] -ceq $identities[$arch][2]) 'V2 preserves released upgrade/product/component identities.'
+        Check ($config.installation.directoryName -ceq "Agenda ($($arch.ToLowerInvariant()))" -and $config.installation.menuDirectoryName -ceq $config.installation.directoryName) 'V2 preserves architecture-specific installed folders.'
+        Check ($config.installation.scope -eq 'choice' -and $config.installation.defaultScope -eq 'user' -and $config.installation.restartManager -eq 'disabled') 'Scope choice defaults to user; unsafe running-app shutdown remains disabled.'
+        Check ($config.ui.logo -eq 'Assets/Agenda.ico' -and !$config.ui.allowDirectoryChange -and $config.ui.completion.launchApplication -and $config.ui.completion.launchApplicationChecked) 'Reference-consumer branded wizard and preselected Launch.'
+        Rejected { New-AgendaMsiConfiguration -Root $root -PayloadDirectory "$fixture/identity payload" -Version 0.5.0 -Architecture $arch -Path $path } 'already exists'
+    }
 
     # Stub only the external command boundary to inspect product translation;
     # real native engine tests and application packages cover the actual tools.
@@ -31,11 +51,12 @@ try {
     $null=New-Item -ItemType Directory -Path "$fixture/consumer/external/winbuildtools/msix" -Force
     $null=New-Item -ItemType Directory -Path "$fixture/consumer/external/winbuildtools/common" -Force
     $null=New-Item -ItemType Directory -Path "$fixture/consumer/external/winbuildtools/signing" -Force
-    foreach($relative in @('common/Tools.ps1','common/Artifacts.ps1','signing/Signing.ps1')) { Set-Content "$fixture/consumer/external/winbuildtools/$relative" '# Fixture boundary only' }
+    foreach($relative in @('common/Tools.ps1','common/Artifacts.ps1','signing/Signing.ps1','msi/Identity.ps1','msi/config-v2.schema.json')) { Set-Content "$fixture/consumer/external/winbuildtools/$relative" '# Fixture boundary only' }
     $null=New-Item -ItemType Directory -Path "$fixture/consumer/deployment" -Force
     $null=New-Item -ItemType Directory -Path "$fixture/payload" -Force
     Copy-Item -LiteralPath "$root/deployment/AppxManifest.xml" -Destination "$fixture/consumer/deployment/AppxManifest.xml"
-    Set-Content "$fixture/consumer/external/winbuildtools/VERSION" '0.3.0'
+    Copy-Item -LiteralPath "$root/deployment/msi.json" -Destination "$fixture/consumer/deployment/msi.json"
+    Set-Content "$fixture/consumer/external/winbuildtools/VERSION" '0.5.0'
     Set-Content "$fixture/consumer/external/winbuildtools/verify.ps1" '# Fixture entry point'
     Set-Content "$fixture/consumer/external/winbuildtools/msi/package.ps1" @'
 param($Config,$PayloadDirectory,$Version,$Architecture,$OutputDirectory)
@@ -49,7 +70,7 @@ $artifact=Join-Path $OutputDirectory 'package-unsigned.msix'
 [pscustomobject]@{Artifact=$artifact;Manifest=$Manifest;Payload=$PayloadDirectory}
 '@
     $msi=New-AgendaInstaller -Root "$fixture/consumer" -Format Msi -PayloadDirectory "$fixture/payload" -Version 7.8.9 -Architecture ARM64 -OutputDirectory "$fixture/msi output"
-    Check ($msi.Version -eq '7.8.9' -and $msi.Architecture -eq 'ARM64' -and [IO.Path]::GetFullPath($msi.Config) -eq [IO.Path]::GetFullPath("$fixture/consumer/deployment/msi.json")) 'MSI receives caller product/version/architecture/configuration.'
+    Check ($msi.Version -eq '7.8.9' -and $msi.Architecture -eq 'ARM64' -and [IO.Path]::GetFullPath($msi.Config) -eq [IO.Path]::GetFullPath("$fixture/msi output.configuration.json")) 'MSI receives caller product/version/architecture/resolved configuration.'
     $msix=New-AgendaInstaller -Root "$fixture/consumer" -Format Msix -PayloadDirectory "$fixture/payload" -Version 7.8.9 -Architecture ARM64 -Publisher 'CN=Selected.Publisher' -OutputDirectory "$fixture/msix output"
     [xml]$manifest=Get-Content -LiteralPath $msix.Manifest -Raw
     Check ($manifest.Package.Identity.Version -eq '7.8.9.0' -and $manifest.Package.Identity.ProcessorArchitecture -eq 'arm64' -and $manifest.Package.Identity.Publisher -eq 'CN=Selected.Publisher') 'Agenda translates MSIX manifest metadata for external packer.'

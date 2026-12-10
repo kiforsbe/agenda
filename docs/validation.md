@@ -248,3 +248,57 @@ and verified again after copying into artifacts/releases/0.5.0; all matched.
 The release folder includes SHA256SUMS.txt, per-package manifests and package index.
 Release metadata and whitespace checks passed. Candidates remain unsigned and
 built from uncommitted source; MSIX requires signing before installation.
+
+## Winbuildtools v0.5.0 integration, 2026-10-25
+
+Agenda pins stable upstream commit bdcc64f1afc515a4676f75da1a6a8eb473b032a5,
+matching VidVNC and ProcSight. The product adapter resolves v2 MSI identities
+and architecture-suffixed folders from the original v1 namespace; the compact
+wizard offers scope choice, Agenda branding and preselected optional Launch.
+Restart Manager is explicitly disabled pending Agenda shutdown/lifecycle work.
+
+Local scripts/verify.ps1 passed, including shared configuration (71), v1 MSI
+(157), v2 MSI (151), wizard/registration (465), presentation (996), common,
+MSIX, signing, certificate, .NET and repository checks; Agenda dependency,
+packaging, adapter and verification checks; all three application test programs;
+and a Release x64 build with zero warnings/errors. Log:
+artifacts/winbuildtools-v0.5.0-verification.log. Shared .NET integration and
+fresh pinned recursive-consumer packaging also passed, recorded in
+artifacts/winbuildtools-v0.5.0-integration.log. The missing-assets build error
+in the .NET fixture is an expected rejection test, not an integration failure.
+
+Review caught a mixed-case architecture regression in the resolved v2 schema.
+The new canonicalization assertion failed for X64/arm64 before the fix, then
+scripts/test-installers.ps1 and scripts/test-packaging.ps1 passed after it.
+The independent reviewer confirmed the fix and found no remaining actionable
+issue. Golden x64/ARM64 tests verify the original product/upgrade/component
+identities and folder names, and existing output refusal.
+
+Both public unsigned MSI commands completed audited restore, Release publish,
+native package inspection and final metadata generation. Outputs:
+
+- x64: artifacts/packages/Msi/0.5.0/x64/09b1c08a5dc64a839cbd29c71aed88f1/installer/Agenda-0.5.0-x64.msi
+- ARM64: artifacts/packages/Msi/0.5.0/ARM64/6ac5c28a5acd427e9ab1f48588d9bc2d/installer/Agenda-0.5.0-arm64.msi
+
+Read-only COM comparison with the earlier actual x64 MSI confirmed unchanged
+ProductCode, UpgradeCode and long application/menu folder names. All 574 new
+file components match v1 GUID derivation and all 571 surviving old paths retain
+GUIDs. Three version-specific optional runtime-pack notice paths differ because
+the installed SDK resolves ASP.NET/Desktop packs as 10.0.9 rather than the
+previous build's 10.0.13; the application lock files/selections did not change.
+This observation does not establish currency/security of host-selected packs.
+Evidence: artifacts/winbuildtools-v0.5.0-identity-comparison.log.
+
+The same freshly published x64/ARM64 payloads also passed the actual MSIX adapter,
+shared pack/inspection and unsigned final-metadata path, under
+artifacts/winbuildtools-v0.5.0-msix-{x64,ARM64}. These checks reused the published
+payloads rather than repeating the public MSIX restore/publish commands.
+All candidate metadata records an uncommitted source state; application version
+remains 0.5.0. git diff --check passed.
+
+No product installation, trust change, signing, hosted workflow or publication
+was performed. Real maintenance/upgrade/uninstall, scope transitions, machine
+UAC/elevated Finish-launch identity, rendered-dialog/accessibility/ICE and native
+ARM64 execution remain unverified. Close Agenda before maintenance; select All
+users to service an existing machine install and remove the old installation
+explicitly before changing scope. These local candidates are validation artifacts.

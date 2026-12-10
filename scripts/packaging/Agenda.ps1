@@ -4,7 +4,7 @@
 # live here. No certificate creation, trust, signing, SDK or hashing code is copied.
 function Get-AgendaBuildToolsRoot([string]$Root) {
     $tools=Join-Path $Root 'external/winbuildtools'
-    foreach($relative in @('msi/package.ps1','msix/package.ps1','common/Tools.ps1','common/Artifacts.ps1','signing/Signing.ps1','verify.ps1','VERSION')) {
+    foreach($relative in @('msi/package.ps1','msi/Identity.ps1','msi/config-v2.schema.json','msix/package.ps1','common/Tools.ps1','common/Artifacts.ps1','signing/Signing.ps1','verify.ps1','VERSION')) {
         if(!(Test-Path -LiteralPath (Join-Path $tools $relative) -PathType Leaf)) {
             throw 'winbuildtools checkout is missing or incomplete. Run: git submodule update --init --recursive'
         }
@@ -12,11 +12,38 @@ function Get-AgendaBuildToolsRoot([string]$Root) {
     return $tools
 }
 
+function New-AgendaMsiConfiguration {
+    param([string]$Root,[string]$PayloadDirectory,[string]$Version,[ValidateSet('x64','ARM64')][string]$Architecture,[string]$Path)
+    Assert-MsiVersion $Version
+    if(Test-Path -LiteralPath $Path) { throw 'Resolved MSI configuration already exists; use a fresh build directory.' }
+    $config=Get-Content -LiteralPath (Join-Path $Root 'deployment/msi.json') -Raw | ConvertFrom-Json -AsHashtable
+    $namespace=[guid]$config.identityNamespace
+    $null=$config.Remove('identityNamespace')
+    # V1 derived every persistent identity from this namespace and architecture.
+    # V2 takes literal identities and exact folders; retain the released scheme.
+    $config.architecture=if($Architecture -ieq 'arm64') { 'ARM64' } else { 'x64' }
+    $config.product.upgradeCode=Get-MsiGuid $namespace "$Architecture/upgrade"
+    $config.product.productCode=Get-MsiGuid $namespace "$Architecture/product/$Version"
+    $config.installation.directoryName+=' ('+$Architecture.ToLowerInvariant()+')'
+    $config.installation.menuDirectoryName=$config.installation.directoryName
+    $config.components=@{}
+    foreach($file in Get-WbtPayloadFiles $PayloadDirectory) {
+        $relative=$file.Relative.Replace('\','/')
+        $config.components[$relative]=Get-MsiGuid $namespace "$Architecture/component/$relative"
+    }
+    # Keep the consumer's extension/file approval policy for the shared packer.
+    Assert-WbtNoLinks $Path
+    $stream=[IO.File]::Open($Path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+    try { $bytes=[Text.UTF8Encoding]::new($false).GetBytes(($config | ConvertTo-Json -Depth 12)); $stream.Write($bytes) } finally { $stream.Dispose() }
+}
+
 function New-AgendaInstaller {
     param([string]$Root,[ValidateSet('Msi','Msix')][string]$Format,[string]$PayloadDirectory,[string]$Version,[ValidateSet('x64','ARM64')][string]$Architecture,[string]$Publisher='CN=Agenda.Development',[string]$OutputDirectory)
     $tools=Get-AgendaBuildToolsRoot $Root
     if($Format -eq 'Msi') {
-        return & (Join-Path $tools 'msi/package.ps1') -Config (Join-Path $Root 'deployment/msi.json') -PayloadDirectory $PayloadDirectory -Version $Version -Architecture $Architecture -OutputDirectory $OutputDirectory
+        $configurationPath="$OutputDirectory.configuration.json"
+        New-AgendaMsiConfiguration -Root $Root -PayloadDirectory $PayloadDirectory -Version $Version -Architecture $Architecture -Path $configurationPath
+        return & (Join-Path $tools 'msi/package.ps1') -Config $configurationPath -PayloadDirectory $PayloadDirectory -Version $Version -Architecture $Architecture -OutputDirectory $OutputDirectory
     }
     # Supply the normal MSIX XML, with Agenda's version/architecture/publisher.
     # Keep it beside the new output tree so portable publish files are unchanged
@@ -34,6 +61,7 @@ $agendaRoot=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $script:AgendaBuildToolsRoot=Get-AgendaBuildToolsRoot $agendaRoot
 . (Join-Path $script:AgendaBuildToolsRoot 'common/Tools.ps1')
 . (Join-Path $script:AgendaBuildToolsRoot 'common/Artifacts.ps1')
+. (Join-Path $script:AgendaBuildToolsRoot 'msi/Identity.ps1')
 . (Join-Path $script:AgendaBuildToolsRoot 'signing/Signing.ps1')
 . (Join-Path $PSScriptRoot '../dependencies/Common.ps1')
 function Get-AgendaVersion([string]$Root) {

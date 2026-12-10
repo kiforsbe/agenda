@@ -65,13 +65,15 @@ public static class CalendarMath
         return visibleCalendars.Where(calendar=>active.Contains(calendar.Id)).DistinctBy(calendar=>calendar.Id).ToArray();
     }
 
-    public static bool OccursOn(CalendarEvent item, DateOnly day, TimeZoneInfo zone)
+    public static bool OccursOn(CalendarEvent item, DateOnly day, TimeZoneInfo zone) =>
+        OccursDuring(item, day, day, zone);
+
+    public static bool OccursDuring(CalendarEvent item, DateOnly firstDay, DateOnly lastDay, TimeZoneInfo zone)
     {
         if (item.IsAllDay && item.AllDayStart is { } begin && item.AllDayEnd is { } end)
-            return begin <= day && day < end;
+            return begin <= lastDay && firstDay < end;
         var localStart = TimeZoneInfo.ConvertTime(item.Start, zone).DateTime;
         var localEnd = TimeZoneInfo.ConvertTime(item.End, zone).DateTime;
-        var startOfDay = day.ToDateTime(TimeOnly.MinValue);
-        return localStart < startOfDay.AddDays(1) && localEnd > startOfDay;
+        return DateOnly.FromDateTime(localStart) <= lastDay && localEnd > firstDay.ToDateTime(TimeOnly.MinValue);
     }
 }

@@ -36,6 +36,7 @@ internal static class NativeMethods
     internal const uint TpmNonotify = 0x0080;
     internal const int SwHide = 0;
     internal const int SwShownormal = 1;
+    internal const uint SwpNozorder = 0x0004;
     internal const uint SwpNoactivate = 0x0010;
     internal const uint SwpNoownerzorder = 0x0200;
     internal const uint DeviceNotifyWindowHandle = 0;

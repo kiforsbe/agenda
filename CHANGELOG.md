@@ -4,6 +4,20 @@ All notable changes to Agenda are documented here. The current project version i
 
 ## [Unreleased]
 
+### Added
+
+- Click a calendar week number to select the whole week and use the agenda arrows to move between weeks.
+- Drag the flyout’s top edge to give the agenda more space.
+
+### Changed
+
+- Weekly agendas group events by day, and the calendar outlines the selected week as one row.
+- Updated the MSI installer with scope choice, Agenda branding and optional launch on completion using winbuildtools v0.5.0.
+
+### Known limitations
+
+- Close Agenda before maintenance; running-app shutdown remains disabled pending lifecycle validation.
+
 ## [0.5.0] — 2026-10-22
 
 ### Added

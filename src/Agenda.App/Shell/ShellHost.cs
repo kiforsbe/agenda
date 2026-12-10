@@ -171,13 +171,13 @@ public sealed class ShellHost : IDisposable
             monitorDpi, NativeMethods.GetDpiForWindow(_window), NativeMethods.GetDpiForSystem());
 
         var width = ShellGeometry.DipsToPixels(widthDip, dpi);
-        var height = ShellGeometry.DipsToPixels(heightDip, dpi);
         var gap = ShellGeometry.DipsToPixels(8, dpi);
+        var work = info.Work.ToNative();
+        var fittedHeight = Math.Min(ShellGeometry.DipsToPixels(heightDip, dpi), Math.Max(1, work.Height - gap));
         var position = ShellGeometry.PlaceFlyout(
-            info.Work.ToNative(), info.Monitor.ToNative(), width, height, gap);
+            work, info.Monitor.ToNative(), width, fittedHeight, gap);
 
-        var fittedWidth = Math.Min(width, info.Work.ToNative().Width);
-        var fittedHeight = Math.Min(height, info.Work.ToNative().Height);
+        var fittedWidth = Math.Min(width, work.Width);
         if (!NativeMethods.SetWindowPos(
             _window, NativeMethods.HwndTopmost,
             position.X, position.Y, fittedWidth, fittedHeight,

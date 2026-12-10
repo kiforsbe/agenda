@@ -7,6 +7,7 @@ using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
@@ -19,6 +20,7 @@ public sealed partial class MainWindow : Window
     private readonly AppSettings _settings;
     private CultureInfo _culture;
     private DateOnly _selected = DateOnly.FromDateTime(DateTime.Today);
+    private MonthWeek? _selectedWeek;
     private DateOnly _month = DateOnly.FromDateTime(DateTime.Today);
     private int _monthWheelDelta;
     private long _lastMonthWheelTick;
@@ -37,11 +39,12 @@ public sealed partial class MainWindow : Window
     private IReadOnlyList<FeedConfiguration> _feeds = [];
     private bool _ready, _collapsed, _visible = true, _dialogOpen, _authBusy, _saving, _exiting;
     private string _panel = "agenda";
-    private DateOnly? _renderedAgendaDate;
+    private (DateOnly Start, DateOnly End)? _renderedAgendaDates;
 
     public MainWindow()
     {
         InitializeComponent();
+        InitializeResizeGrip();
         CalendarPanel.AddHandler(UIElement.PointerWheelChangedEvent,new PointerEventHandler(Calendar_PointerWheelChanged),true);
         VersionText.Text = $"Version {App.Version}";
         _culture = RegionalSettings.Read();
@@ -137,7 +140,8 @@ public sealed partial class MainWindow : Window
         if (dateChanged) {
             // Also catches rollover while hidden or asleep, before RenderAll redraws.
             var monthChanged = CalendarMath.MonthStart(_month,_culture) != CalendarMath.MonthStart(today,_culture);
-            _month = _selected = today;
+            _month = today;
+            SelectDay(today);
             if (monthChanged) _ = RefreshAsync(preferCache:true);
         }
         ClockText.Text = now.ToString("t", _culture);
@@ -148,6 +152,7 @@ public sealed partial class MainWindow : Window
     private void RegionalChanged()
     {
         _culture = RegionalSettings.Read();
+        SelectDay(_selected);
         RenderAll();
         Position();
         _ = RefreshAsync();
@@ -155,7 +160,19 @@ public sealed partial class MainWindow : Window
 
     private void RenderAll() { UpdateClock(); RenderCalendar(); RenderAgenda(); RenderSettings(); }
 
-    private void RenderCalendar()
+    private void SelectDay(DateOnly date)
+    {
+        _selected = date;
+        _selectedWeek = null;
+    }
+
+    private void SelectWeek(MonthWeek week)
+    {
+        _selected = week.Days[0];
+        _selectedWeek = week;
+    }
+
+    private void RenderCalendar(DateOnly? focusWeekStart = null)
     {
         if (!_ready) return;
         MonthText.Text = _month.ToDateTime(TimeOnly.MinValue).ToString("Y", _culture);
@@ -182,9 +199,41 @@ public sealed partial class MainWindow : Window
         for (var col = 0; col < 7; col++) Add(Label(_culture.DateTimeFormat.GetShortestDayName(rows[0].Days[col].DayOfWeek)),0,col+weekOffset);
         var activeMonthStart = CalendarMath.MonthStart(_month, _culture);
         var visibleCalendars=_calendars.Where(calendar=>IsCalendarVisible(calendar.Id)).ToArray();
+        Button? weekToFocus = null;
         foreach (var (week, row) in rows.Select((week, row) => (week,row)))
         {
-            if (weekOffset == 1) { var label=Label(week.Week.Number.ToString(_culture)); AutomationProperties.SetName(label,$"Week {week.Week.Number}, {week.Week.Year}"); Add(label,row+1,0); }
+            var weekSelected = _selectedWeek is not null && _selected == week.Days[0];
+            if (weekSelected)
+            {
+                var outline = new Border {
+                    Margin = new Thickness(1), CornerRadius = new CornerRadius(8),
+                    BorderBrush = accent, BorderThickness = new Thickness(1),
+                    Background = (Brush)Application.Current.Resources["SubtleFillColorSecondaryBrush"],
+                    IsHitTestVisible = false
+                };
+                Grid.SetColumnSpan(outline, 7 + weekOffset);
+                Add(outline, row + 1, 0);
+            }
+            if (weekOffset == 1)
+            {
+                var button = new Button {
+                    Content = Label(week.Week.Number.ToString(_culture)), Width = 22, Height = 36,
+                    MinWidth = 0, MinHeight = 0, Padding = new Thickness(0), CornerRadius = new CornerRadius(4),
+                    HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+                    Background = new SolidColorBrush(Colors.Transparent), BorderThickness = new Thickness(0)
+                };
+                AutomationProperties.SetName(button, $"Select week {week.Week.Number}, {week.Week.Year}");
+                if (weekSelected) AutomationProperties.SetItemStatus(button, "Selected");
+                ToolTipService.SetToolTip(button, $"Select week {week.Week.Number}");
+                button.Click += (_, _) => {
+                    SelectWeek(week);
+                    SetPanel("agenda");
+                    RenderCalendar(week.Days[0]);
+                    RenderAgenda();
+                };
+                Add(button, row + 1, 0);
+                if (focusWeekStart == week.Days[0]) weekToFocus = button;
+            }
             for (var column = 0; column < 7; column++)
             {
                 var date = week.Days[column];
@@ -200,22 +249,24 @@ public sealed partial class MainWindow : Window
                     var marker=CreateDaySourceMarker(daySources);
                     Grid.SetRow(marker,1);content.Children.Add(marker);
                 }
-                var button = new Button { Content=content,Width=40,Height=40,MinWidth=0,MinHeight=0,Padding=new Thickness(0),Margin=new Thickness(1),CornerRadius=new CornerRadius(20),HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center,Background=new SolidColorBrush(Colors.Transparent),BorderThickness=new Thickness(date==_selected?1:0),BorderBrush=accent };
+                var selected = _selectedWeek is null && date == _selected;
+                var button = new Button { Content=content,Width=40,Height=40,MinWidth=0,MinHeight=0,Padding=new Thickness(0),Margin=new Thickness(1),CornerRadius=new CornerRadius(20),HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center,Background=new SolidColorBrush(Colors.Transparent),BorderThickness=new Thickness(selected?1:0),BorderBrush=accent };
                 if (date==today) { button.Background=accent; text.Foreground=(Brush)Application.Current.Resources["TextOnAccentFillColorPrimaryBrush"]; }
                 else if (CalendarMath.MonthStart(date,_culture)!=activeMonthStart) text.Foreground=secondary;
                 AutomationProperties.SetName(button,date.ToDateTime(TimeOnly.MinValue).ToString("D",_culture) + (hasEvents?", events from "+string.Join(", ",daySources.Select(source=>source.Name)):"") + (_settings.ShowWeekNumbers?$", week {week.Week.Number}":""));
-                button.Click += (_,_) => { _selected=date; SetPanel("agenda"); RenderCalendar(); RenderAgenda(); };
+                button.Click += (_,_) => { SelectDay(date); SetPanel("agenda"); RenderCalendar(); RenderAgenda(); };
                 button.KeyDown += (_,e) => Day_KeyDown(date,e);
                 Add(button,row+1,column+weekOffset);
             }
         }
+        weekToFocus?.Focus(FocusState.Programmatic);
     }
 
     private void Day_KeyDown(DateOnly date, KeyRoutedEventArgs e)
     {
         var delta = e.Key switch { VirtualKey.Left => -1,VirtualKey.Right => 1,VirtualKey.Up => -7,VirtualKey.Down => 7,_=>0 };
         if (delta==0) return;
-        e.Handled=true; _selected=date.AddDays(delta);
+        e.Handled=true; SelectDay(date.AddDays(delta));
         if (CalendarMath.MonthStart(_selected,_culture)!=CalendarMath.MonthStart(_month,_culture)) { _month=_selected; _=RefreshAsync(preferCache:true); }
         RenderCalendar(); RenderAgenda();
         var name=_selected.ToDateTime(TimeOnly.MinValue).ToString("D",_culture);
@@ -250,52 +301,104 @@ public sealed partial class MainWindow : Window
     private void RenderAgenda()
     {
         if (!_ready) return;
-        SelectedDateText.Text = _selected==DateOnly.FromDateTime(DateTime.Today)?"Today":_selected.ToDateTime(TimeOnly.MinValue).ToString("m",_culture);
-        var items=_events.Where(e=>IsCalendarVisible(e.CalendarId)&&CalendarMath.OccursOn(e,_selected,TimeZoneInfo.Local)).OrderByDescending(e=>e.IsAllDay).ThenBy(e=>e.Start).ToArray();
+        var week = _selectedWeek;
+        var dates = (Start: _selected, End: week?.Days[^1] ?? _selected);
+        string FormatDate(DateOnly date) => date.ToString("m", _culture);
+        var shortDatePattern = _culture.DateTimeFormat.MonthDayPattern.Replace("MMMM", "MMM", StringComparison.Ordinal);
+        SelectedDateText.Text = week is null
+            ? (_selected == DateOnly.FromDateTime(DateTime.Today) ? "Today" : FormatDate(_selected))
+            : $"Week {week.Week.Number.ToString(_culture)} · {dates.Start.ToString(shortDatePattern, _culture)} – {dates.End.ToString(shortDatePattern, _culture)}";
+        var unit = week is null ? "day" : "week";
+        var previousName = $"Previous {unit}";
+        var nextName = $"Next {unit}";
+        AutomationProperties.SetName(PreviousSelectionButton, previousName);
+        AutomationProperties.SetName(NextSelectionButton, nextName);
+        ToolTipService.SetToolTip(PreviousSelectionButton, previousName);
+        ToolTipService.SetToolTip(NextSelectionButton, nextName);
+        AutomationProperties.SetName(AgendaScrollViewer, $"Events for selected {unit}");
+        var zone = TimeZoneInfo.Local;
+        var visibleEvents = _events.Where(item => IsCalendarVisible(item.CalendarId)).ToArray();
+        var groups = EventPresentation.GroupByDay(visibleEvents, week?.Days ?? new[] { dates.Start }, zone).ToArray();
         EventList.Children.Clear();
         _agendaAppearanceUpdates.Clear();
-        if (_renderedAgendaDate!=_selected) { AgendaScrollViewer.ChangeView(null,0,null,true);_renderedAgendaDate=_selected; }
-        EmptyPanel.Visibility=items.Length==0?Visibility.Visible:Visibility.Collapsed;
-        var connected=_provider?.AccountName is not null;
-        EmptyTitle.Text=connected?"No events":"Your day, at a glance";
-        EmptyMessage.Text=connected?"Nothing scheduled in the selected calendars for this day.":"Add an iCalendar feed from Google, Outlook, or another calendar service, or use a local .ics file.";
-        ConnectButton.Visibility=connected?Visibility.Collapsed:Visibility.Visible;
-        foreach (var item in items)
+        if (_renderedAgendaDates != dates)
         {
-            var source=_calendars.FirstOrDefault(c=>c.Id==item.CalendarId);
-            var grid=new Grid { ColumnSpacing=12,Padding=new Thickness(2,8,4,8) };
-            grid.ColumnDefinitions.Add(new() { Width=new GridLength(4) }); grid.ColumnDefinitions.Add(new() { Width=new GridLength(1,GridUnitType.Star) });
-            var bar=new Border { Width=4,CornerRadius=new CornerRadius(2),Background=CalendarColor(source?.Color) }; grid.Children.Add(bar);
-            var stack=new StackPanel { Spacing=1 }; Grid.SetColumn(stack,1); grid.Children.Add(stack);
-            var title=new TextBlock { Text=item.Subject,FontWeight=Microsoft.UI.Text.FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap };
-            stack.Children.Add(title);
-            stack.Children.Add(new TextBlock { Text=EventTime(item),FontSize=12,Foreground=(Brush)Application.Current.Resources["TextFillColorSecondaryBrush"] });
-            var metadata=new TextBlock { Text=string.Join(" · ",new[]{source?.Name,item.Location}.Where(s=>!string.IsNullOrWhiteSpace(s))),FontSize=12,TextWrapping=TextWrapping.Wrap,Foreground=(Brush)Application.Current.Resources["TextFillColorSecondaryBrush"] };
-            stack.Children.Add(metadata);
-            var button=new Button { Content=grid,HorizontalAlignment=HorizontalAlignment.Stretch,HorizontalContentAlignment=HorizontalAlignment.Stretch,Background=new SolidColorBrush(Colors.Transparent),BorderThickness=new Thickness(0),Padding=new Thickness(2) };
-            void UpdateAppearance() {
-                var ended=EventPresentation.HasEnded(item,DateTimeOffset.UtcNow,TimeZoneInfo.Local);
-                var compact=ended;
-                metadata.Visibility=compact?Visibility.Collapsed:Visibility.Visible;
-                grid.Padding=compact?new Thickness(2,3,4,3):new Thickness(2,8,4,8);
-                title.Foreground=(Brush)Application.Current.Resources[ended?"TextFillColorSecondaryBrush":"TextFillColorPrimaryBrush"];
-                bar.Opacity=ended?0.4:1;
-            }
-            _agendaAppearanceUpdates.Add(UpdateAppearance);
-            UpdateAppearance();
-            ToolTipService.SetToolTip(button,"Open source calendar");
-            AutomationProperties.SetName(button,$"{item.Subject}, {EventTime(item)}. Open source calendar");
-            button.Click += async (_,_) => await OpenSourceCalendarAsync(item);
-            var menu=new MenuFlyout();
-            var details=new MenuFlyoutItem { Text="Event details and reminders",Icon=new SymbolIcon(Symbol.Calendar) };
-            details.Click+=async (_,_)=>await ShowEventDetailsAsync(item,SourceWebsite(item));
-            menu.Items.Add(details);button.ContextFlyout=menu;
-            EventList.Children.Add(button);
+            _renderedAgendaDates = dates;
+            DispatcherQueue.TryEnqueue(() => AgendaScrollViewer.ChangeView(null, 0, null, true));
+        }
+        EmptyPanel.Visibility=groups.Length==0?Visibility.Visible:Visibility.Collapsed;
+        var connected=_provider?.AccountName is not null;
+        EmptyTitle.Text=connected?"No events":$"Your {unit}, at a glance";
+        EmptyMessage.Text=connected?$"Nothing scheduled in the selected calendars for this {unit}.":"Add an iCalendar feed from Google, Outlook, or another calendar service, or use a local .ics file.";
+        ConnectButton.Visibility=connected?Visibility.Collapsed:Visibility.Visible;
+        for (var index = 0; index < groups.Length; index++)
+        {
+            var (date, items) = groups[index];
+            if (week is not null) AddAgendaDayHeader(date, index == 0);
+            foreach (var item in items) AddAgendaEvent(item, week is null ? null : date);
         }
         CalendarsButton.Content=$"{_calendars.Count(c=>IsCalendarVisible(c.Id))} calendars";
     }
 
+    private void AddAgendaDayHeader(DateOnly date, bool first)
+    {
+        var header = new TextBlock {
+            Text = $"{_culture.DateTimeFormat.GetDayName(date.DayOfWeek)} · {date.ToString("m", _culture)}",
+            FontSize = 12, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+            Foreground = (Brush)Application.Current.Resources["TextFillColorSecondaryBrush"],
+            Margin = new Thickness(4, first ? 2 : 10, 4, 2)
+        };
+        AutomationProperties.SetHeadingLevel(header, AutomationHeadingLevel.Level1);
+        EventList.Children.Add(header);
+    }
+
+    private void AddAgendaEvent(CalendarEvent item, DateOnly? date)
+    {
+        var time = date is { } day ? EventTimeOnDay(item, day) : EventTime(item);
+        var source=_calendars.FirstOrDefault(c=>c.Id==item.CalendarId);
+        var grid=new Grid { ColumnSpacing=12,Padding=new Thickness(2,8,4,8) };
+        grid.ColumnDefinitions.Add(new() { Width=new GridLength(4) }); grid.ColumnDefinitions.Add(new() { Width=new GridLength(1,GridUnitType.Star) });
+        var bar=new Border { Width=4,CornerRadius=new CornerRadius(2),Background=CalendarColor(source?.Color) }; grid.Children.Add(bar);
+        var stack=new StackPanel { Spacing=1 }; Grid.SetColumn(stack,1); grid.Children.Add(stack);
+        var title=new TextBlock { Text=item.Subject,FontWeight=Microsoft.UI.Text.FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap };
+        stack.Children.Add(title);
+        stack.Children.Add(new TextBlock { Text=time,FontSize=12,Foreground=(Brush)Application.Current.Resources["TextFillColorSecondaryBrush"] });
+        var metadata=new TextBlock { Text=string.Join(" · ",new[]{source?.Name,item.Location}.Where(s=>!string.IsNullOrWhiteSpace(s))),FontSize=12,TextWrapping=TextWrapping.Wrap,Foreground=(Brush)Application.Current.Resources["TextFillColorSecondaryBrush"] };
+        stack.Children.Add(metadata);
+        var button=new Button { Content=grid,HorizontalAlignment=HorizontalAlignment.Stretch,HorizontalContentAlignment=HorizontalAlignment.Stretch,Background=new SolidColorBrush(Colors.Transparent),BorderThickness=new Thickness(0),Padding=new Thickness(2) };
+        void UpdateAppearance() {
+            var ended=EventPresentation.HasEnded(item,DateTimeOffset.UtcNow,TimeZoneInfo.Local);
+            var compact=ended;
+            metadata.Visibility=compact?Visibility.Collapsed:Visibility.Visible;
+            grid.Padding=compact?new Thickness(2,3,4,3):new Thickness(2,8,4,8);
+            title.Foreground=(Brush)Application.Current.Resources[ended?"TextFillColorSecondaryBrush":"TextFillColorPrimaryBrush"];
+            bar.Opacity=ended?0.4:1;
+        }
+        _agendaAppearanceUpdates.Add(UpdateAppearance);
+        UpdateAppearance();
+        ToolTipService.SetToolTip(button,"Open source calendar");
+        AutomationProperties.SetName(button,$"{item.Subject}, {time}. Open source calendar");
+        button.Click += async (_,_) => await OpenSourceCalendarAsync(item);
+        var menu=new MenuFlyout();
+        var details=new MenuFlyoutItem { Text="Event details and reminders",Icon=new SymbolIcon(Symbol.Calendar) };
+        details.Click+=async (_,_)=>await ShowEventDetailsAsync(item,SourceWebsite(item));
+        menu.Items.Add(details);button.ContextFlyout=menu;
+        EventList.Children.Add(button);
+    }
+
     private string EventTime(CalendarEvent item) => item.IsAllDay?"All day":$"{TimeZoneInfo.ConvertTime(item.Start,TimeZoneInfo.Local).ToString("t",_culture)} – {TimeZoneInfo.ConvertTime(item.End,TimeZoneInfo.Local).ToString("t",_culture)}";
+
+    private string EventTimeOnDay(CalendarEvent item, DateOnly date)
+    {
+        if (item.IsAllDay) return "All day";
+        var start = TimeZoneInfo.ConvertTime(item.Start, TimeZoneInfo.Local);
+        var end = TimeZoneInfo.ConvertTime(item.End, TimeZoneInfo.Local);
+        var beganEarlier = DateOnly.FromDateTime(start.DateTime) < date;
+        var runsThroughMidnight = end.DateTime >= date.AddDays(1).ToDateTime(TimeOnly.MinValue);
+        if (beganEarlier) return runsThroughMidnight ? "Continues all day" : $"Until {end.ToString("t", _culture)}";
+        var endTime = runsThroughMidnight ? "midnight" : end.ToString("t", _culture);
+        return $"{start.ToString("t", _culture)} – {endTime}";
+    }
     private Brush CalendarColor(string? color)
     {
         try { if (color is {Length:7} && color[0]=='#') return new SolidColorBrush(Windows.UI.Color.FromArgb(255,Convert.ToByte(color.Substring(1,2),16),Convert.ToByte(color.Substring(3,2),16),Convert.ToByte(color.Substring(5,2),16))); } catch (FormatException) { }
@@ -325,9 +428,13 @@ public sealed partial class MainWindow : Window
         RenderSettings(); Position();
     }
 
-    private void Position() => _shell?.PositionFlyout(392,_panel is "settings" or "editor" or "feeds"?780:_collapsed?470:780);
+    private void Position()
+    {
+        if (_topResize is null)
+            _shell?.PositionFlyout(392, BaseFlyoutHeight + Math.Clamp(_settings.FlyoutExtraHeight, 0, short.MaxValue));
+    }
     private void ShowFlyout() { _trayDismissTimer.Stop(); _visible=true; Position(); _shell?.Show(); ApplyFrame(); _clockTimer.Start(); RenderAll(); }
-    private void HideFlyout() { _trayDismissTimer.Stop(); if (_shell is null) return; _visible=false; _shell.Hide(); _clockTimer.Stop(); }
+    private void HideFlyout() { _trayDismissTimer.Stop(); if (_shell is null) return; _resizeGrip.ReleasePointerCaptures(); _visible=false; _shell.Hide(); _clockTimer.Stop(); }
     private void ToggleFlyout() { if (_shell?.IsVisible ?? _visible) HideFlyout(); else ShowFlyout(); }
     private void Status(string message, InfoBarSeverity severity=InfoBarSeverity.Informational) { StatusBar.Message=message; StatusBar.Severity=severity; StatusBar.IsOpen=true; }
 
@@ -425,7 +532,7 @@ public sealed partial class MainWindow : Window
         await _operationGate.WaitAsync();
         try {
             await _provider.CreateEventAsync(new(calendar.Id,EventTitle.Text.Trim(),new(start,TimeZoneInfo.Local.GetUtcOffset(start)),new(end,TimeZoneInfo.Local.GetUtcOffset(end)),AllDayToggle.IsOn,EventLocation.Text,EventNotes.Text));
-            _selected=DateOnly.FromDateTime(date); _month=_selected; EventTitle.Text=""; EventLocation.Text=""; EventNotes.Text=""; StatusBar.IsOpen=false; SetPanel("agenda");
+            SelectDay(DateOnly.FromDateTime(date)); _month=_selected; EventTitle.Text=""; EventLocation.Text=""; EventNotes.Text=""; StatusBar.IsOpen=false; SetPanel("agenda");
         } catch (OperationCanceledException) { Status("Save cancelled. Your draft is still here."); }
         catch (Exception ex) { Status($"Event was not saved. {FriendlyError(ex)}",InfoBarSeverity.Error); }
         finally { _operationGate.Release(); _saving=false; _authBusy=false; SaveButton.IsEnabled=true; ShowFlyout(); }
@@ -495,7 +602,7 @@ public sealed partial class MainWindow : Window
     }
     private static bool ValidWebUri(string? value) => Uri.TryCreate(value,UriKind.Absolute,out var uri)&&uri.Scheme=="https";
     private static async Task OpenUri(string uri) => await Launcher.LaunchUriAsync(new Uri(uri));
-    private void Preferences_Changed(object sender,RoutedEventArgs e) { if (!_ready) return; var rangeChanged=_settings.UseIsoWeeks!=IsoToggle.IsOn; _settings.ShowWeekNumbers=WeekToggle.IsOn; _settings.UseIsoWeeks=IsoToggle.IsOn; _settings.InterceptClock=false; _settings.Save(App.DataDirectory); RenderAll(); if(rangeChanged) _=RefreshAsync(); }
+    private void Preferences_Changed(object sender,RoutedEventArgs e) { if (!_ready) return; var rangeChanged=_settings.UseIsoWeeks!=IsoToggle.IsOn; if (rangeChanged) SelectDay(_selected); _settings.ShowWeekNumbers=WeekToggle.IsOn; _settings.UseIsoWeeks=IsoToggle.IsOn; _settings.InterceptClock=false; _settings.Save(App.DataDirectory); RenderAll(); if(rangeChanged) _=RefreshAsync(); }
     private void AllDay_Toggled(object sender,RoutedEventArgs e) { if (StartTime is null) return; StartTime.Visibility=EndTime.Visibility=AllDayToggle.IsOn?Visibility.Collapsed:Visibility.Visible; }
     private void Collapse_Click(object sender,RoutedEventArgs e) { _collapsed=!_collapsed; ((FontIcon)CollapseButton.Content).Glyph=_collapsed?"\uE70E":"\uE70D"; AutomationProperties.SetName(CollapseButton,_collapsed?"Expand calendar":"Collapse calendar"); SetPanel(_panel); }
     private async void Previous_Click(object sender,RoutedEventArgs e) => await NavigateMonthAsync(-1);
@@ -503,7 +610,7 @@ public sealed partial class MainWindow : Window
     private async Task NavigateMonthAsync(int delta)
     {
         _month=CalendarMath.AddMonth(_month,delta,_culture);
-        _selected=CalendarMath.MonthStart(_month,_culture);
+        SelectDay(CalendarMath.MonthStart(_month,_culture));
         RenderAll();
         await RefreshAsync(preferCache:true);
     }
@@ -525,14 +632,26 @@ public sealed partial class MainWindow : Window
         _monthWheelDelta%=120;
         if(months!=0)await NavigateMonthAsync(-months);
     }
-    private async void Today_Click(object sender,RoutedEventArgs e) { _month=_selected=DateOnly.FromDateTime(DateTime.Today); RenderAll(); await RefreshAsync(preferCache:true); }
-    private async void PreviousDay_Click(object sender,RoutedEventArgs e) => await NavigateDayAsync(-1);
-    private async void NextDay_Click(object sender,RoutedEventArgs e) => await NavigateDayAsync(1);
-    private async Task NavigateDayAsync(int delta)
+    private async void Today_Click(object sender,RoutedEventArgs e) { _month=DateOnly.FromDateTime(DateTime.Today); SelectDay(_month); RenderAll(); await RefreshAsync(preferCache:true); }
+    private async void PreviousSelection_Click(object sender,RoutedEventArgs e) => await NavigateSelectionAsync(-1);
+    private async void NextSelection_Click(object sender,RoutedEventArgs e) => await NavigateSelectionAsync(1);
+    private async Task NavigateSelectionAsync(int delta)
     {
-        _selected=_selected.AddDays(delta);
-        var monthChanged=CalendarMath.MonthStart(_selected,_culture)!=CalendarMath.MonthStart(_month,_culture);
-        if(monthChanged)_month=_selected;
+        var activeMonthStart = CalendarMath.MonthStart(_month, _culture);
+        var destination = _selected.AddDays(_selectedWeek is null ? delta : 7 * delta);
+        var monthChanged = CalendarMath.MonthStart(destination, _culture) != activeMonthStart;
+        if (_selectedWeek is null)
+        {
+            SelectDay(destination);
+        }
+        else
+        {
+            // Keep the displayed month while any part of the destination week is in it.
+            monthChanged &= CalendarMath.MonthStart(destination.AddDays(6), _culture) != activeMonthStart;
+            var rows = CalendarMath.BuildMonth(monthChanged ? destination : _month, _culture, _settings.UseIsoWeeks);
+            SelectWeek(rows.First(week => week.Days[0] == destination));
+        }
+        if (monthChanged) _month = destination;
         RenderAll();
         if(monthChanged)await RefreshAsync(preferCache:true);
     }

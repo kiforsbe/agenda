@@ -64,7 +64,7 @@ Requirements: Windows 11, PowerShell 7.4 or later, .NET 10 SDK, and Windows SDK 
 
 Clone with `git clone --recurse-submodules https://github.com/kiforsbe/agenda.git`.
 For an existing checkout, run `git submodule update --init --recursive` before
-packaging or verification. Installer tooling is pinned to winbuildtools `v0.3.0`;
+packaging or verification. Installer tooling is pinned to winbuildtools `v0.5.0`;
 builds never download or update that checkout automatically.
 
 ```powershell
@@ -138,7 +138,7 @@ Development trust does not make a public download universally installable.
 ./scripts/verify.ps1 -Configuration Release -Architecture x64
 ```
 
-MSI bundles the app and runtimes, installs under Program Files, adds a Start-menu shortcut and preserves per-user data on uninstall. It defaults to unsigned output and needs no development certificate import; Windows reputation or device policy may still block it. Close Agenda before maintenance. MSI is the default; MSIX requires an explicit `-Format Msix`.
+MSI bundles the app and runtimes, offers Just me (default) or All users installation, adds a Start-menu shortcut and preserves per-user data on uninstall. It defaults to unsigned output and needs no development certificate import; Windows reputation or device policy may still block it. Close Agenda before maintenance. MSI is the default; MSIX requires an explicit `-Format Msix`.
 
 MSI/MSIX creation, signing, certificate handling, SDK discovery, diagnostics and final hash/signature metadata use the pinned [winbuildtools checkout](external/winbuildtools/README.md). Only the packaging entry point and [Agenda product adapter](scripts/packaging/Agenda.ps1) remain locally: publishing, resources, license collection and product/release fields. Metadata stays in [deployment/msi.json](deployment/msi.json) and [AppxManifest.xml](deployment/AppxManifest.xml). See [DEVELOPERS.md](DEVELOPERS.md) for usage and validation limits.
 

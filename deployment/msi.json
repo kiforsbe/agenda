@@ -1,13 +1,15 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "identityNamespace": "{D3E56D1A-A6C7-4C1D-BAF6-79ED739A2705}",
   "product": {
     "id": "Agenda",
     "name": "Agenda",
-    "manufacturer": "Agenda",
-    "upgradeCode": "{D3E56D1A-A6C7-4C1D-BAF6-79ED739A2705}"
+    "manufacturer": "Agenda"
   },
   "installation": {
-    "scope": "machine",
+    "scope": "choice",
+    "defaultScope": "user",
+    "restartManager": "disabled",
     "directoryName": "Agenda",
     "minimumWindowsBuild": 22000
   },
@@ -58,5 +60,18 @@
       "workloads.qnn.json",
       "workloads.stx.json"
     ]
+  },
+  "ui": {
+    "layout": "compactHeader",
+    "logo": "Assets/Agenda.ico",
+    "allowDirectoryChange": false,
+    "showBrowseButton": false,
+    "completion": {
+      "showDetails": false,
+      "launchApplication": true,
+      "launchApplicationChecked": true,
+      "releaseNotesUrl": "https://github.com/kiforsbe/agenda/releases",
+      "helpUrl": "https://github.com/kiforsbe/agenda#readme"
+    }
   }
 }
