@@ -296,6 +296,29 @@ payloads rather than repeating the public MSIX restore/publish commands.
 All candidate metadata records an uncommitted source state; application version
 remains 0.5.0. git diff --check passed.
 
+## Agenda 0.6.0 release preparation, 2026-12-10 to 2026-12-11
+
+- `scripts/check-release.ps1 -Tag v0.6.0` passed. Release x64 and ARM64
+  executables report product version `0.6.0` and file version `0.6.0.0`.
+- Full x64 Release verification passed, including the application, provider,
+  shell and synthetic installer suites. The ARM64 Release build also passed.
+- The live NuGet review passed for 32 selected package/version pairs after
+  servicing .NET to `10.0.16`. The refreshed inventory records both runtime
+  architectures and the package license evidence.
+- All four unsigned candidates are staged under `artifacts/releases/0.6.0`.
+  The package index and `SHA256SUMS.txt` match the staged bytes. Both MSI
+  databases report `ProductVersion=0.6.0`. Both MSIX files contain the expected
+  `10.0.16` runtime configuration. Both installer formats passed their packaging
+  inspections, and the published runtime and notice paths were checked for each
+  architecture.
+- The x64 self-contained payload passed portable startup and Windows notification
+  registration. Installed notification delivery and activation, ARM64 execution,
+  and real install, upgrade, repair and uninstall remain untested.
+
+Candidate manifests identify base commit `ae7a730` and uncommitted release
+preparation changes. Public distribution still requires resolving the documented
+binary redistribution conditions. MSIX candidates require signing before use.
+
 No product installation, trust change, signing, hosted workflow or publication
 was performed. Real maintenance/upgrade/uninstall, scope transitions, machine
 UAC/elevated Finish-launch identity, rendered-dialog/accessibility/ICE and native

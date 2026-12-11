@@ -28,10 +28,19 @@ foreach($project in Get-AgendaDependencyProjects) {
 }
 # The self-contained application uses this explicitly selected runtime on both
 # supported RIDs. NuGet's ordinary package list omits SDK download dependencies.
+$appProject=Join-Path $root 'src/Agenda.App/Agenda.App.csproj'
+$frameworkReferences=dotnet msbuild $appProject -getItem:FrameworkReference -nologo
+if($LASTEXITCODE -ne 0) { throw 'Cannot inspect the selected .NET runtime.' }
+$runtime=($frameworkReferences | Out-String | ConvertFrom-Json).Items.FrameworkReference |
+    Where-Object Identity -eq 'Microsoft.NETCore.App'
+$runtimeVersion=$runtime.RuntimeFrameworkVersion
+if(!$runtimeVersion) { throw 'Agenda.App must declare the selected .NET runtime.' }
 foreach($rid in @('win-x64','win-arm64')) {
-    if(Test-Path (Join-Path $root ".packages/microsoft.netcore.app.runtime.$rid/10.0.13")) {
-        $pairs["Microsoft.NETCore.App.Runtime.$rid/10.0.13"]=$true
+    $runtimeId="Microsoft.NETCore.App.Runtime.$rid"
+    if(!(Test-Path (Join-Path $root ".packages/$($runtimeId.ToLowerInvariant())/$runtimeVersion"))) {
+        throw "Restore the self-contained runtime $runtimeId/$runtimeVersion before reviewing."
     }
+    $pairs["$runtimeId/$runtimeVersion"]=$true
 }
 $rows=@(foreach($pair in ($pairs.Keys | Sort-Object)) {
     $id,$version=$pair.Split('/')

@@ -44,8 +44,8 @@
       },
       "System.Security.Cryptography.ProtectedData": {
         "type": "Transitive",
-        "resolved": "10.0.13",
-        "contentHash": "aUSmC6cPjFLSE0rDTsmkR3wvUOnscqewebOaaELEToh12sNmoltZqT3f0C81mJ1zhxKjWco25soHTvYwsXCsUw=="
+        "resolved": "10.0.16",
+        "contentHash": "OQ//5KAkMYVd4qboo5sUKfYZW+BDprAgx7wzLNBkNXB1+hmh8u0GIglDwakZ2rEDUHpczbIipqlIfNscAPV2tw=="
       },
       "agenda.core": {
         "type": "Project"
@@ -53,12 +53,12 @@
       "agenda.providers": {
         "type": "Project",
         "dependencies": {
-          "Agenda.Core": "[0.4.0, )",
+          "Agenda.Core": "[0.6.0, )",
           "Ical.Net": "[5.2.3, )",
           "Microsoft.Identity.Client.Broker": "[4.91.1, )",
           "Microsoft.IdentityModel.Abstractions": "[8.23.0, )",
           "NodaTime": "[3.3.5, )",
-          "System.Security.Cryptography.ProtectedData": "[10.0.13, )"
+          "System.Security.Cryptography.ProtectedData": "[10.0.16, )"
         }
       }
     },

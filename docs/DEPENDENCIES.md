@@ -1,5 +1,27 @@
 # Dependency and redistribution review
 
+## Agenda 0.6.0 servicing review (2026-12-10)
+
+Release candidates use .NET 10.0.16 for both Windows architectures and matching
+ProtectedData and Tensors packages. NuGet flagged advisories for the previous
+10.0.13 runtime. Microsoft identifies 10.0.16 as the current security servicing
+release for .NET 10. Agenda still targets .NET 10. [Microsoft .NET 10 servicing](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+
+The refreshed inventory covers 32 package/version pairs, including transitive
+dependencies and SDK runtime packs. The reviewed versions are listed and stable,
+and the review found no registered advisory or deprecation for that set. The
+updated .NET packages declare MIT terms. The packaged runtime includes the MIT
+license and third-party notices, and the managed packages supply third-party
+notices. The unresolved binary redistribution conditions below still apply.
+
+The remaining pins retain the previously validated installer and runtime graph
+for this servicing update. The inventory records newer listed versions,
+including Windows App SDK 2.7.2. Moving to a newer Windows App SDK graph requires
+separate WinUI, installer, and redistribution validation. The Windows SDK .NET
+reference packs remain pinned to the existing Windows targets.
+
+## Previous baseline review
+
 Reviewed 2026-10-20 against live NuGet registration/index endpoints, upstream
 release guidance and the actual restored package materials. The machine-readable
 [inventory](dependency-inventory.json) records all project graph packages,

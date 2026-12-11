@@ -1,22 +1,27 @@
 # Changelog
 
-All notable changes to Agenda are documented here. The current project version is **0.5.0**; future work should use an **Unreleased** section until the next version is prepared.
+All notable changes to Agenda are documented here. The current project version is **0.6.0**. Record future changes under **Unreleased**.
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-11
+
 ### Added
 
-- Click a calendar week number to select the whole week and use the agenda arrows to move between weeks.
-- Drag the flyout’s top edge to give the agenda more space.
+- Click a calendar week number to select and highlight the whole week, see events grouped by day, and navigate week by week.
+- Drag the flyout’s top edge to resize it, and Agenda remembers the height.
 
 ### Changed
 
-- Weekly agendas group events by day, and the calendar outlines the selected week as one row.
-- Updated the MSI installer with scope choice, Agenda branding and optional launch on completion using winbuildtools v0.5.0.
+- The MSI installer offers per-user or per-machine installation, Agenda branding, and an option to launch Agenda when setup finishes.
+
+### Security
+
+- Updated the bundled .NET runtime to 10.0.16 to include the latest .NET 10 security fixes.
 
 ### Known limitations
 
-- Close Agenda before maintenance; running-app shutdown remains disabled pending lifecycle validation.
+- Exit Agenda before upgrading, repairing, or uninstalling it with the MSI installer.
 
 ## [0.5.0] — 2026-10-22
 

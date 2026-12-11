@@ -1,11 +1,11 @@
 {
-  "ReviewedOn": "2026-10-22",
+  "ReviewedOn": "2026-12-10",
   "Scope": "All project restore graphs, SDK download dependencies and the selected self-contained .NET runtime for both installed RIDs.",
   "Packages": [
     {
       "Id": "Ical.Net",
       "Version": "5.2.3",
-      "LatestListedStable": "5.2.3",
+      "LatestListedStable": "5.2.4",
       "Listed": true,
       "LicenseExpression": "MIT",
       "LicenseUrl": "https://licenses.nuget.org/MIT",
@@ -15,48 +15,48 @@
     },
     {
       "Id": "Microsoft.AspNetCore.App.Runtime.win-arm64",
-      "Version": "10.0.13",
-      "LatestListedStable": "10.0.13",
+      "Version": "10.0.16",
+      "LatestListedStable": "11.0.1",
       "Listed": true,
       "LicenseExpression": "MIT",
       "LicenseUrl": "https://licenses.nuget.org/MIT",
       "Upstream": "https://asp.net/",
-      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.app.runtime.win-arm64/10.0.13.json",
+      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.app.runtime.win-arm64/10.0.16.json",
       "LicenseMaterials": [
         {
-          "SHA256": "D7A68596AB69B06F51CA278A6545148E4269A9381C26D597C13DF5D88E08CF5B",
-          "Path": "LICENSE.txt"
+          "Path": "LICENSE.txt",
+          "SHA256": "D7A68596AB69B06F51CA278A6545148E4269A9381C26D597C13DF5D88E08CF5B"
         },
         {
-          "SHA256": "307D014F65D8482314F1400DDEAE7A0CBABB96C2207BCC77F6233CC10588E5D9",
-          "Path": "THIRD-PARTY-NOTICES.TXT"
+          "Path": "THIRD-PARTY-NOTICES.TXT",
+          "SHA256": "307D014F65D8482314F1400DDEAE7A0CBABB96C2207BCC77F6233CC10588E5D9"
         }
       ]
     },
     {
       "Id": "Microsoft.AspNetCore.App.Runtime.win-x64",
-      "Version": "10.0.13",
-      "LatestListedStable": "10.0.13",
+      "Version": "10.0.16",
+      "LatestListedStable": "11.0.1",
       "Listed": true,
       "LicenseExpression": "MIT",
       "LicenseUrl": "https://licenses.nuget.org/MIT",
       "Upstream": "https://asp.net/",
-      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.app.runtime.win-x64/10.0.13.json",
+      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.app.runtime.win-x64/10.0.16.json",
       "LicenseMaterials": [
         {
-          "SHA256": "D7A68596AB69B06F51CA278A6545148E4269A9381C26D597C13DF5D88E08CF5B",
-          "Path": "LICENSE.txt"
+          "Path": "LICENSE.txt",
+          "SHA256": "D7A68596AB69B06F51CA278A6545148E4269A9381C26D597C13DF5D88E08CF5B"
         },
         {
-          "SHA256": "307D014F65D8482314F1400DDEAE7A0CBABB96C2207BCC77F6233CC10588E5D9",
-          "Path": "THIRD-PARTY-NOTICES.TXT"
+          "Path": "THIRD-PARTY-NOTICES.TXT",
+          "SHA256": "307D014F65D8482314F1400DDEAE7A0CBABB96C2207BCC77F6233CC10588E5D9"
         }
       ]
     },
     {
       "Id": "Microsoft.Identity.Client.Broker",
       "Version": "4.91.1",
-      "LatestListedStable": "4.91.1",
+      "LatestListedStable": "4.93.0",
       "Listed": true,
       "LicenseExpression": "MIT",
       "LicenseUrl": "https://licenses.nuget.org/MIT",
@@ -67,7 +67,7 @@
     {
       "Id": "Microsoft.Identity.Client.NativeInterop",
       "Version": "0.20.6",
-      "LatestListedStable": "0.20.6",
+      "LatestListedStable": "0.20.8",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -75,15 +75,15 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client.nativeinterop/0.20.6.json",
       "LicenseMaterials": [
         {
-          "SHA256": "0FE665C2ADA5962FD01190AB5B2947B9A9D2C625A9F8225577441EB3256E14E3",
-          "Path": "LICENSE"
+          "Path": "LICENSE",
+          "SHA256": "0FE665C2ADA5962FD01190AB5B2947B9A9D2C625A9F8225577441EB3256E14E3"
         }
       ]
     },
     {
       "Id": "Microsoft.Identity.Client",
       "Version": "4.91.1",
-      "LatestListedStable": "4.91.1",
+      "LatestListedStable": "4.93.0",
       "Listed": true,
       "LicenseExpression": "MIT",
       "LicenseUrl": "https://licenses.nuget.org/MIT",
@@ -94,7 +94,7 @@
     {
       "Id": "Microsoft.IdentityModel.Abstractions",
       "Version": "8.23.0",
-      "LatestListedStable": "8.23.0",
+      "LatestListedStable": "8.25.0",
       "Listed": true,
       "LicenseExpression": "MIT",
       "LicenseUrl": "https://licenses.nuget.org/MIT",
@@ -104,68 +104,68 @@
     },
     {
       "Id": "Microsoft.NETCore.App.Host.win-arm64",
-      "Version": "10.0.13",
-      "LatestListedStable": "10.0.13",
+      "Version": "10.0.16",
+      "LatestListedStable": "11.0.1",
       "Listed": true,
       "LicenseExpression": "MIT",
       "LicenseUrl": "https://licenses.nuget.org/MIT",
       "Upstream": "https://dot.net/",
-      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.netcore.app.host.win-arm64/10.0.13.json",
+      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.netcore.app.host.win-arm64/10.0.16.json",
       "LicenseMaterials": [
         {
-          "SHA256": "D7A68596AB69B06F51CA278A6545148E4269A9381C26D597C13DF5D88E08CF5B",
-          "Path": "LICENSE.TXT"
+          "Path": "LICENSE.TXT",
+          "SHA256": "D7A68596AB69B06F51CA278A6545148E4269A9381C26D597C13DF5D88E08CF5B"
         },
         {
-          "SHA256": "6D15E10A101C6BFFF2AB4429ED061BF76C456FC4B23AD6B03E0D0F8377148A21",
-          "Path": "THIRD-PARTY-NOTICES.TXT"
+          "Path": "THIRD-PARTY-NOTICES.TXT",
+          "SHA256": "30223B42688D7BD349B4DCF0008EE14B4F2364A6A7FC504EE2E4276F873C7E20"
         }
       ]
     },
     {
       "Id": "Microsoft.NETCore.App.Runtime.win-arm64",
-      "Version": "10.0.13",
-      "LatestListedStable": "10.0.13",
+      "Version": "10.0.16",
+      "LatestListedStable": "11.0.1",
       "Listed": true,
       "LicenseExpression": "MIT",
       "LicenseUrl": "https://licenses.nuget.org/MIT",
       "Upstream": "https://dot.net/",
-      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.netcore.app.runtime.win-arm64/10.0.13.json",
+      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.netcore.app.runtime.win-arm64/10.0.16.json",
       "LicenseMaterials": [
         {
-          "SHA256": "D7A68596AB69B06F51CA278A6545148E4269A9381C26D597C13DF5D88E08CF5B",
-          "Path": "LICENSE.TXT"
+          "Path": "LICENSE.TXT",
+          "SHA256": "D7A68596AB69B06F51CA278A6545148E4269A9381C26D597C13DF5D88E08CF5B"
         },
         {
-          "SHA256": "6D15E10A101C6BFFF2AB4429ED061BF76C456FC4B23AD6B03E0D0F8377148A21",
-          "Path": "THIRD-PARTY-NOTICES.TXT"
+          "Path": "THIRD-PARTY-NOTICES.TXT",
+          "SHA256": "30223B42688D7BD349B4DCF0008EE14B4F2364A6A7FC504EE2E4276F873C7E20"
         }
       ]
     },
     {
       "Id": "Microsoft.NETCore.App.Runtime.win-x64",
-      "Version": "10.0.13",
-      "LatestListedStable": "10.0.13",
+      "Version": "10.0.16",
+      "LatestListedStable": "11.0.1",
       "Listed": true,
       "LicenseExpression": "MIT",
       "LicenseUrl": "https://licenses.nuget.org/MIT",
       "Upstream": "https://dot.net/",
-      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.netcore.app.runtime.win-x64/10.0.13.json",
+      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.netcore.app.runtime.win-x64/10.0.16.json",
       "LicenseMaterials": [
         {
-          "SHA256": "D7A68596AB69B06F51CA278A6545148E4269A9381C26D597C13DF5D88E08CF5B",
-          "Path": "LICENSE.TXT"
+          "Path": "LICENSE.TXT",
+          "SHA256": "D7A68596AB69B06F51CA278A6545148E4269A9381C26D597C13DF5D88E08CF5B"
         },
         {
-          "SHA256": "6D15E10A101C6BFFF2AB4429ED061BF76C456FC4B23AD6B03E0D0F8377148A21",
-          "Path": "THIRD-PARTY-NOTICES.TXT"
+          "Path": "THIRD-PARTY-NOTICES.TXT",
+          "SHA256": "30223B42688D7BD349B4DCF0008EE14B4F2364A6A7FC504EE2E4276F873C7E20"
         }
       ]
     },
     {
       "Id": "Microsoft.Web.WebView2",
       "Version": "1.0.4258.31",
-      "LatestListedStable": "1.0.4258.31",
+      "LatestListedStable": "1.0.4370.26",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -173,19 +173,19 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.web.webview2/1.0.4258.31.json",
       "LicenseMaterials": [
         {
-          "SHA256": "0AF8F1B807512AAE39C2AC1AA4D0CAE65CABECB6FD554B8439A5162A0D6ECA55",
-          "Path": "LICENSE.txt"
+          "Path": "LICENSE.txt",
+          "SHA256": "0AF8F1B807512AAE39C2AC1AA4D0CAE65CABECB6FD554B8439A5162A0D6ECA55"
         },
         {
-          "SHA256": "106423785C5B7EBA0A8E61D1837F2132E9C828E20AD530F565D981C1DF60DD90",
-          "Path": "NOTICE.txt"
+          "Path": "NOTICE.txt",
+          "SHA256": "106423785C5B7EBA0A8E61D1837F2132E9C828E20AD530F565D981C1DF60DD90"
         }
       ]
     },
     {
       "Id": "Microsoft.Windows.AI.MachineLearning",
       "Version": "2.4.89",
-      "LatestListedStable": "2.4.89",
+      "LatestListedStable": "2.6.93",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -193,15 +193,15 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windows.ai.machinelearning/2.4.89.json",
       "LicenseMaterials": [
         {
-          "SHA256": "66395F8CB219087FAE2BD025010BD9076B736C14F03B48F20295471C0C376814",
-          "Path": "license.txt"
+          "Path": "license.txt",
+          "SHA256": "66395F8CB219087FAE2BD025010BD9076B736C14F03B48F20295471C0C376814"
         }
       ]
     },
     {
       "Id": "Microsoft.Windows.SDK.BuildTools.MSIX",
       "Version": "1.7.260930100",
-      "LatestListedStable": "1.7.260930100",
+      "LatestListedStable": "1.7.261119100",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -209,19 +209,19 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windows.sdk.buildtools.msix/1.7.260930100.json",
       "LicenseMaterials": [
         {
-          "SHA256": "F09EBF5DE6A5C8E7EBC900BB2E52AF2F75E13610A1CF91E1514530E448D956C3",
-          "Path": "NOTICE.txt"
+          "Path": "NOTICE.txt",
+          "SHA256": "F09EBF5DE6A5C8E7EBC900BB2E52AF2F75E13610A1CF91E1514530E448D956C3"
         },
         {
-          "SHA256": "A7A5C7E7FF998558983D6ACA2702117C328AEB0C6404D298CB275F5623C6FD13",
-          "Path": "sdk_license.txt"
+          "Path": "sdk_license.txt",
+          "SHA256": "A7A5C7E7FF998558983D6ACA2702117C328AEB0C6404D298CB275F5623C6FD13"
         }
       ]
     },
     {
       "Id": "Microsoft.Windows.SDK.BuildTools",
       "Version": "10.0.28000.2705",
-      "LatestListedStable": "10.0.28000.2705",
+      "LatestListedStable": "10.0.28000.3231",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/WinSDKLicenseURL",
@@ -254,7 +254,7 @@
     {
       "Id": "Microsoft.WindowsAppSDK.AI",
       "Version": "2.5.5",
-      "LatestListedStable": "2.5.5",
+      "LatestListedStable": "2.7.2",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -262,15 +262,15 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsappsdk.ai/2.5.5.json",
       "LicenseMaterials": [
         {
-          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501",
-          "Path": "license.txt"
+          "Path": "license.txt",
+          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501"
         }
       ]
     },
     {
       "Id": "Microsoft.WindowsAppSDK.Base",
       "Version": "2.0.4",
-      "LatestListedStable": "2.0.4",
+      "LatestListedStable": "2.7.2",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -278,19 +278,19 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsappsdk.base/2.0.4.json",
       "LicenseMaterials": [
         {
-          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501",
-          "Path": "license.txt"
+          "Path": "license.txt",
+          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501"
         },
         {
-          "SHA256": "572B43D41DEA717DAE7DC5DE69ACB20A74DF025E8F5A3C0AA6F7BCA02615E23C",
-          "Path": "NOTICE.txt"
+          "Path": "NOTICE.txt",
+          "SHA256": "572B43D41DEA717DAE7DC5DE69ACB20A74DF025E8F5A3C0AA6F7BCA02615E23C"
         }
       ]
     },
     {
       "Id": "Microsoft.WindowsAppSDK.DWrite",
       "Version": "2.1.0",
-      "LatestListedStable": "2.1.0",
+      "LatestListedStable": "2.7.2",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -298,15 +298,15 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsappsdk.dwrite/2.1.0.json",
       "LicenseMaterials": [
         {
-          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501",
-          "Path": "license.txt"
+          "Path": "license.txt",
+          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501"
         }
       ]
     },
     {
       "Id": "Microsoft.WindowsAppSDK.Foundation",
       "Version": "2.3.12",
-      "LatestListedStable": "2.3.12",
+      "LatestListedStable": "2.7.2",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -314,15 +314,15 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsappsdk.foundation/2.3.12.json",
       "LicenseMaterials": [
         {
-          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501",
-          "Path": "license.txt"
+          "Path": "license.txt",
+          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501"
         }
       ]
     },
     {
       "Id": "Microsoft.WindowsAppSDK.InteractiveExperiences",
       "Version": "2.1.9",
-      "LatestListedStable": "2.1.9",
+      "LatestListedStable": "2.7.2",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -330,15 +330,15 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsappsdk.interactiveexperiences/2.1.9.json",
       "LicenseMaterials": [
         {
-          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501",
-          "Path": "license.txt"
+          "Path": "license.txt",
+          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501"
         }
       ]
     },
     {
       "Id": "Microsoft.WindowsAppSDK.ML",
       "Version": "2.1.94",
-      "LatestListedStable": "2.1.94",
+      "LatestListedStable": "2.7.2",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -346,15 +346,15 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsappsdk.ml/2.1.94.json",
       "LicenseMaterials": [
         {
-          "SHA256": "656AAB74C15AA9F9964BCDCC993EB2755CBDB4822D5E0E3BC61D2E281897F758",
-          "Path": "license.txt"
+          "Path": "license.txt",
+          "SHA256": "656AAB74C15AA9F9964BCDCC993EB2755CBDB4822D5E0E3BC61D2E281897F758"
         }
       ]
     },
     {
       "Id": "Microsoft.WindowsAppSDK.Runtime",
       "Version": "2.5.1",
-      "LatestListedStable": "2.5.1",
+      "LatestListedStable": "2.7.2",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -362,19 +362,19 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsappsdk.runtime/2.5.1.json",
       "LicenseMaterials": [
         {
-          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501",
-          "Path": "license.txt"
+          "Path": "license.txt",
+          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501"
         },
         {
-          "SHA256": "572B43D41DEA717DAE7DC5DE69ACB20A74DF025E8F5A3C0AA6F7BCA02615E23C",
-          "Path": "NOTICE.txt"
+          "Path": "NOTICE.txt",
+          "SHA256": "572B43D41DEA717DAE7DC5DE69ACB20A74DF025E8F5A3C0AA6F7BCA02615E23C"
         }
       ]
     },
     {
       "Id": "Microsoft.WindowsAppSDK.Search",
       "Version": "2.5.5",
-      "LatestListedStable": "2.5.5",
+      "LatestListedStable": "2.7.2",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -382,15 +382,15 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsappsdk.search/2.5.5.json",
       "LicenseMaterials": [
         {
-          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501",
-          "Path": "license.txt"
+          "Path": "license.txt",
+          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501"
         }
       ]
     },
     {
       "Id": "Microsoft.WindowsAppSDK.Widgets",
       "Version": "2.0.5",
-      "LatestListedStable": "2.0.5",
+      "LatestListedStable": "2.7.2",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -398,15 +398,15 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsappsdk.widgets/2.0.5.json",
       "LicenseMaterials": [
         {
-          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501",
-          "Path": "license.txt"
+          "Path": "license.txt",
+          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501"
         }
       ]
     },
     {
       "Id": "Microsoft.WindowsAppSDK.WinUI",
       "Version": "2.3.9",
-      "LatestListedStable": "2.3.9",
+      "LatestListedStable": "2.7.2",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -414,23 +414,23 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsappsdk.winui/2.3.9.json",
       "LicenseMaterials": [
         {
-          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501",
-          "Path": "license.txt"
+          "Path": "license.txt",
+          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501"
         },
         {
-          "SHA256": "E25393C0D340A1821827B093FA4DBBFCCCD8FEB7BF769E7FA773E3955CD5314B",
-          "Path": "NOTICE.txt"
+          "Path": "NOTICE.txt",
+          "SHA256": "E25393C0D340A1821827B093FA4DBBFCCCD8FEB7BF769E7FA773E3955CD5314B"
         },
         {
-          "SHA256": "4A9321FD173EBF4E8BBC79130794D4C3FE233ACCCBF7DB8765E0ADDB8FBFB8CA",
-          "Path": "tools/NOTICE.txt"
+          "Path": "tools/NOTICE.txt",
+          "SHA256": "4A9321FD173EBF4E8BBC79130794D4C3FE233ACCCBF7DB8765E0ADDB8FBFB8CA"
         }
       ]
     },
     {
       "Id": "Microsoft.WindowsAppSDK",
       "Version": "2.5.1",
-      "LatestListedStable": "2.5.1",
+      "LatestListedStable": "2.7.2",
       "Listed": true,
       "LicenseExpression": null,
       "LicenseUrl": "https://aka.ms/deprecateLicenseUrl",
@@ -438,51 +438,51 @@
       "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsappsdk/2.5.1.json",
       "LicenseMaterials": [
         {
-          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501",
-          "Path": "license.txt"
+          "Path": "license.txt",
+          "SHA256": "5B11E6347756E40FE0274BC08C97F89201B94F0D50181A09A00F1F4740840501"
         },
         {
-          "SHA256": "572B43D41DEA717DAE7DC5DE69ACB20A74DF025E8F5A3C0AA6F7BCA02615E23C",
-          "Path": "NOTICE.txt"
+          "Path": "NOTICE.txt",
+          "SHA256": "572B43D41DEA717DAE7DC5DE69ACB20A74DF025E8F5A3C0AA6F7BCA02615E23C"
         }
       ]
     },
     {
       "Id": "Microsoft.WindowsDesktop.App.Runtime.win-arm64",
-      "Version": "10.0.13",
-      "LatestListedStable": "10.0.13",
+      "Version": "10.0.16",
+      "LatestListedStable": "11.0.1",
       "Listed": true,
       "LicenseExpression": "MIT",
       "LicenseUrl": "https://licenses.nuget.org/MIT",
       "Upstream": "https://dot.net/",
-      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsdesktop.app.runtime.win-arm64/10.0.13.json",
+      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsdesktop.app.runtime.win-arm64/10.0.16.json",
       "LicenseMaterials": [
         {
-          "SHA256": "A89886665765362EB77E0F8E26602C924520041D1711B2EEDC136434FE4D01AB",
-          "Path": "LICENSE"
+          "Path": "LICENSE",
+          "SHA256": "A89886665765362EB77E0F8E26602C924520041D1711B2EEDC136434FE4D01AB"
         }
       ]
     },
     {
       "Id": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
-      "Version": "10.0.13",
-      "LatestListedStable": "10.0.13",
+      "Version": "10.0.16",
+      "LatestListedStable": "11.0.1",
       "Listed": true,
       "LicenseExpression": "MIT",
       "LicenseUrl": "https://licenses.nuget.org/MIT",
       "Upstream": "https://dot.net/",
-      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsdesktop.app.runtime.win-x64/10.0.13.json",
+      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.windowsdesktop.app.runtime.win-x64/10.0.16.json",
       "LicenseMaterials": [
         {
-          "SHA256": "A89886665765362EB77E0F8E26602C924520041D1711B2EEDC136434FE4D01AB",
-          "Path": "LICENSE"
+          "Path": "LICENSE",
+          "SHA256": "A89886665765362EB77E0F8E26602C924520041D1711B2EEDC136434FE4D01AB"
         }
       ]
     },
     {
       "Id": "NodaTime",
       "Version": "3.3.5",
-      "LatestListedStable": "3.3.5",
+      "LatestListedStable": "3.3.7",
       "Listed": true,
       "LicenseExpression": "Apache-2.0",
       "LicenseUrl": "https://licenses.nuget.org/Apache-2.0",
@@ -492,39 +492,40 @@
     },
     {
       "Id": "System.Numerics.Tensors",
-      "Version": "10.0.13",
-      "LatestListedStable": "10.0.13",
+      "Version": "10.0.16",
+      "LatestListedStable": "11.0.1",
       "Listed": true,
       "LicenseExpression": "MIT",
       "LicenseUrl": "https://licenses.nuget.org/MIT",
       "Upstream": "https://dot.net/",
-      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/system.numerics.tensors/10.0.13.json",
+      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/system.numerics.tensors/10.0.16.json",
       "LicenseMaterials": [
         {
-          "SHA256": "6D15E10A101C6BFFF2AB4429ED061BF76C456FC4B23AD6B03E0D0F8377148A21",
-          "Path": "THIRD-PARTY-NOTICES.TXT"
+          "Path": "THIRD-PARTY-NOTICES.TXT",
+          "SHA256": "30223B42688D7BD349B4DCF0008EE14B4F2364A6A7FC504EE2E4276F873C7E20"
         }
       ]
     },
     {
       "Id": "System.Security.Cryptography.ProtectedData",
-      "Version": "10.0.13",
-      "LatestListedStable": "10.0.13",
+      "Version": "10.0.16",
+      "LatestListedStable": "11.0.1",
       "Listed": true,
       "LicenseExpression": "MIT",
       "LicenseUrl": "https://licenses.nuget.org/MIT",
       "Upstream": "https://dot.net/",
-      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/system.security.cryptography.protecteddata/10.0.13.json",
+      "Registry": "https://api.nuget.org/v3/registration5-gz-semver2/system.security.cryptography.protecteddata/10.0.16.json",
       "LicenseMaterials": [
         {
-          "SHA256": "6D15E10A101C6BFFF2AB4429ED061BF76C456FC4B23AD6B03E0D0F8377148A21",
-          "Path": "THIRD-PARTY-NOTICES.TXT"
+          "Path": "THIRD-PARTY-NOTICES.TXT",
+          "SHA256": "30223B42688D7BD349B4DCF0008EE14B4F2364A6A7FC504EE2E4276F873C7E20"
         }
       ]
     }
   ],
   "Reports": [
     {
+      "Kind": "outdated",
       "Report": {
         "version": 1,
         "parameters": "--outdated --include-transitive",
@@ -533,13 +534,143 @@
         ],
         "projects": [
           {
-            "path": "src/Agenda.App/Agenda.App.csproj"
+            "path": "src/Agenda.App/Agenda.App.csproj",
+            "frameworks": [
+              {
+                "framework": "net10.0-windows10.0.26100.0",
+                "topLevelPackages": [
+                  {
+                    "id": "Microsoft.Web.WebView2",
+                    "requestedVersion": "1.0.4258.31",
+                    "resolvedVersion": "1.0.4258.31",
+                    "latestVersion": "1.0.4370.26"
+                  },
+                  {
+                    "id": "Microsoft.Windows.AI.MachineLearning",
+                    "requestedVersion": "2.4.89",
+                    "resolvedVersion": "2.4.89",
+                    "latestVersion": "2.6.93"
+                  },
+                  {
+                    "id": "Microsoft.Windows.SDK.BuildTools",
+                    "requestedVersion": "10.0.28000.2705",
+                    "resolvedVersion": "10.0.28000.2705",
+                    "latestVersion": "10.0.28000.3231"
+                  },
+                  {
+                    "id": "Microsoft.Windows.SDK.BuildTools.MSIX",
+                    "requestedVersion": "1.7.260930100",
+                    "resolvedVersion": "1.7.260930100",
+                    "latestVersion": "1.7.261119100"
+                  },
+                  {
+                    "id": "Microsoft.WindowsAppSDK",
+                    "requestedVersion": "2.5.1",
+                    "resolvedVersion": "2.5.1",
+                    "latestVersion": "2.7.2"
+                  },
+                  {
+                    "id": "System.Numerics.Tensors",
+                    "requestedVersion": "10.0.16",
+                    "resolvedVersion": "10.0.16",
+                    "latestVersion": "11.0.1"
+                  }
+                ],
+                "transitivePackages": [
+                  {
+                    "id": "Ical.Net",
+                    "resolvedVersion": "5.2.3",
+                    "latestVersion": "5.2.4"
+                  },
+                  {
+                    "id": "Microsoft.Identity.Client",
+                    "resolvedVersion": "4.91.1",
+                    "latestVersion": "4.93.0"
+                  },
+                  {
+                    "id": "Microsoft.Identity.Client.Broker",
+                    "resolvedVersion": "4.91.1",
+                    "latestVersion": "4.93.0"
+                  },
+                  {
+                    "id": "Microsoft.Identity.Client.NativeInterop",
+                    "resolvedVersion": "0.20.6",
+                    "latestVersion": "0.20.8"
+                  },
+                  {
+                    "id": "Microsoft.IdentityModel.Abstractions",
+                    "resolvedVersion": "8.23.0",
+                    "latestVersion": "8.25.0"
+                  },
+                  {
+                    "id": "Microsoft.WindowsAppSDK.AI",
+                    "resolvedVersion": "2.5.5",
+                    "latestVersion": "2.7.2"
+                  },
+                  {
+                    "id": "Microsoft.WindowsAppSDK.Base",
+                    "resolvedVersion": "2.0.4",
+                    "latestVersion": "2.7.2"
+                  },
+                  {
+                    "id": "Microsoft.WindowsAppSDK.DWrite",
+                    "resolvedVersion": "2.1.0",
+                    "latestVersion": "2.7.2"
+                  },
+                  {
+                    "id": "Microsoft.WindowsAppSDK.Foundation",
+                    "resolvedVersion": "2.3.12",
+                    "latestVersion": "2.7.2"
+                  },
+                  {
+                    "id": "Microsoft.WindowsAppSDK.InteractiveExperiences",
+                    "resolvedVersion": "2.1.9",
+                    "latestVersion": "2.7.2"
+                  },
+                  {
+                    "id": "Microsoft.WindowsAppSDK.ML",
+                    "resolvedVersion": "2.1.94",
+                    "latestVersion": "2.7.2"
+                  },
+                  {
+                    "id": "Microsoft.WindowsAppSDK.Runtime",
+                    "resolvedVersion": "2.5.1",
+                    "latestVersion": "2.7.2"
+                  },
+                  {
+                    "id": "Microsoft.WindowsAppSDK.Search",
+                    "resolvedVersion": "2.5.5",
+                    "latestVersion": "2.7.2"
+                  },
+                  {
+                    "id": "Microsoft.WindowsAppSDK.Widgets",
+                    "resolvedVersion": "2.0.5",
+                    "latestVersion": "2.7.2"
+                  },
+                  {
+                    "id": "Microsoft.WindowsAppSDK.WinUI",
+                    "resolvedVersion": "2.3.9",
+                    "latestVersion": "2.7.2"
+                  },
+                  {
+                    "id": "NodaTime",
+                    "resolvedVersion": "3.3.5",
+                    "latestVersion": "3.3.7"
+                  },
+                  {
+                    "id": "System.Security.Cryptography.ProtectedData",
+                    "resolvedVersion": "10.0.16",
+                    "latestVersion": "11.0.1"
+                  }
+                ]
+              }
+            ]
           }
         ]
-      },
-      "Kind": "outdated"
+      }
     },
     {
+      "Kind": "deprecated",
       "Report": {
         "version": 1,
         "parameters": "--deprecated --include-transitive",
@@ -551,10 +682,10 @@
             "path": "src/Agenda.App/Agenda.App.csproj"
           }
         ]
-      },
-      "Kind": "deprecated"
+      }
     },
     {
+      "Kind": "vulnerable",
       "Report": {
         "version": 1,
         "parameters": "--vulnerable --include-transitive",
@@ -566,10 +697,10 @@
             "path": "src/Agenda.App/Agenda.App.csproj"
           }
         ]
-      },
-      "Kind": "vulnerable"
+      }
     },
     {
+      "Kind": "outdated",
       "Report": {
         "version": 1,
         "parameters": "--outdated --include-transitive",
@@ -581,10 +712,10 @@
             "path": "src/Agenda.Core/Agenda.Core.csproj"
           }
         ]
-      },
-      "Kind": "outdated"
+      }
     },
     {
+      "Kind": "deprecated",
       "Report": {
         "version": 1,
         "parameters": "--deprecated --include-transitive",
@@ -596,10 +727,10 @@
             "path": "src/Agenda.Core/Agenda.Core.csproj"
           }
         ]
-      },
-      "Kind": "deprecated"
+      }
     },
     {
+      "Kind": "vulnerable",
       "Report": {
         "version": 1,
         "parameters": "--vulnerable --include-transitive",
@@ -611,10 +742,10 @@
             "path": "src/Agenda.Core/Agenda.Core.csproj"
           }
         ]
-      },
-      "Kind": "vulnerable"
+      }
     },
     {
+      "Kind": "outdated",
       "Report": {
         "version": 1,
         "parameters": "--outdated --include-transitive",
@@ -623,13 +754,62 @@
         ],
         "projects": [
           {
-            "path": "src/Agenda.Providers/Agenda.Providers.csproj"
+            "path": "src/Agenda.Providers/Agenda.Providers.csproj",
+            "frameworks": [
+              {
+                "framework": "net10.0-windows10.0.19041.0",
+                "topLevelPackages": [
+                  {
+                    "id": "Ical.Net",
+                    "requestedVersion": "5.2.3",
+                    "resolvedVersion": "5.2.3",
+                    "latestVersion": "5.2.4"
+                  },
+                  {
+                    "id": "Microsoft.Identity.Client.Broker",
+                    "requestedVersion": "4.91.1",
+                    "resolvedVersion": "4.91.1",
+                    "latestVersion": "4.93.0"
+                  },
+                  {
+                    "id": "Microsoft.IdentityModel.Abstractions",
+                    "requestedVersion": "8.23.0",
+                    "resolvedVersion": "8.23.0",
+                    "latestVersion": "8.25.0"
+                  },
+                  {
+                    "id": "NodaTime",
+                    "requestedVersion": "3.3.5",
+                    "resolvedVersion": "3.3.5",
+                    "latestVersion": "3.3.7"
+                  },
+                  {
+                    "id": "System.Security.Cryptography.ProtectedData",
+                    "requestedVersion": "10.0.16",
+                    "resolvedVersion": "10.0.16",
+                    "latestVersion": "11.0.1"
+                  }
+                ],
+                "transitivePackages": [
+                  {
+                    "id": "Microsoft.Identity.Client",
+                    "resolvedVersion": "4.91.1",
+                    "latestVersion": "4.93.0"
+                  },
+                  {
+                    "id": "Microsoft.Identity.Client.NativeInterop",
+                    "resolvedVersion": "0.20.6",
+                    "latestVersion": "0.20.8"
+                  }
+                ]
+              }
+            ]
           }
         ]
-      },
-      "Kind": "outdated"
+      }
     },
     {
+      "Kind": "deprecated",
       "Report": {
         "version": 1,
         "parameters": "--deprecated --include-transitive",
@@ -641,10 +821,10 @@
             "path": "src/Agenda.Providers/Agenda.Providers.csproj"
           }
         ]
-      },
-      "Kind": "deprecated"
+      }
     },
     {
+      "Kind": "vulnerable",
       "Report": {
         "version": 1,
         "parameters": "--vulnerable --include-transitive",
@@ -656,10 +836,10 @@
             "path": "src/Agenda.Providers/Agenda.Providers.csproj"
           }
         ]
-      },
-      "Kind": "vulnerable"
+      }
     },
     {
+      "Kind": "outdated",
       "Report": {
         "version": 1,
         "parameters": "--outdated --include-transitive",
@@ -668,13 +848,55 @@
         ],
         "projects": [
           {
-            "path": "tests/Agenda.ProviderTests/Agenda.ProviderTests.csproj"
+            "path": "tests/Agenda.ProviderTests/Agenda.ProviderTests.csproj",
+            "frameworks": [
+              {
+                "framework": "net10.0-windows10.0.19041.0",
+                "transitivePackages": [
+                  {
+                    "id": "Ical.Net",
+                    "resolvedVersion": "5.2.3",
+                    "latestVersion": "5.2.4"
+                  },
+                  {
+                    "id": "Microsoft.Identity.Client",
+                    "resolvedVersion": "4.91.1",
+                    "latestVersion": "4.93.0"
+                  },
+                  {
+                    "id": "Microsoft.Identity.Client.Broker",
+                    "resolvedVersion": "4.91.1",
+                    "latestVersion": "4.93.0"
+                  },
+                  {
+                    "id": "Microsoft.Identity.Client.NativeInterop",
+                    "resolvedVersion": "0.20.6",
+                    "latestVersion": "0.20.8"
+                  },
+                  {
+                    "id": "Microsoft.IdentityModel.Abstractions",
+                    "resolvedVersion": "8.23.0",
+                    "latestVersion": "8.25.0"
+                  },
+                  {
+                    "id": "NodaTime",
+                    "resolvedVersion": "3.3.5",
+                    "latestVersion": "3.3.7"
+                  },
+                  {
+                    "id": "System.Security.Cryptography.ProtectedData",
+                    "resolvedVersion": "10.0.16",
+                    "latestVersion": "11.0.1"
+                  }
+                ]
+              }
+            ]
           }
         ]
-      },
-      "Kind": "outdated"
+      }
     },
     {
+      "Kind": "deprecated",
       "Report": {
         "version": 1,
         "parameters": "--deprecated --include-transitive",
@@ -686,10 +908,10 @@
             "path": "tests/Agenda.ProviderTests/Agenda.ProviderTests.csproj"
           }
         ]
-      },
-      "Kind": "deprecated"
+      }
     },
     {
+      "Kind": "vulnerable",
       "Report": {
         "version": 1,
         "parameters": "--vulnerable --include-transitive",
@@ -701,10 +923,10 @@
             "path": "tests/Agenda.ProviderTests/Agenda.ProviderTests.csproj"
           }
         ]
-      },
-      "Kind": "vulnerable"
+      }
     },
     {
+      "Kind": "outdated",
       "Report": {
         "version": 1,
         "parameters": "--outdated --include-transitive",
@@ -716,10 +938,10 @@
             "path": "tests/Agenda.ShellTests/Agenda.ShellTests.csproj"
           }
         ]
-      },
-      "Kind": "outdated"
+      }
     },
     {
+      "Kind": "deprecated",
       "Report": {
         "version": 1,
         "parameters": "--deprecated --include-transitive",
@@ -731,10 +953,10 @@
             "path": "tests/Agenda.ShellTests/Agenda.ShellTests.csproj"
           }
         ]
-      },
-      "Kind": "deprecated"
+      }
     },
     {
+      "Kind": "vulnerable",
       "Report": {
         "version": 1,
         "parameters": "--vulnerable --include-transitive",
@@ -746,10 +968,10 @@
             "path": "tests/Agenda.ShellTests/Agenda.ShellTests.csproj"
           }
         ]
-      },
-      "Kind": "vulnerable"
+      }
     },
     {
+      "Kind": "outdated",
       "Report": {
         "version": 1,
         "parameters": "--outdated --include-transitive",
@@ -761,10 +983,10 @@
             "path": "tests/Agenda.Tests/Agenda.Tests.csproj"
           }
         ]
-      },
-      "Kind": "outdated"
+      }
     },
     {
+      "Kind": "deprecated",
       "Report": {
         "version": 1,
         "parameters": "--deprecated --include-transitive",
@@ -776,10 +998,10 @@
             "path": "tests/Agenda.Tests/Agenda.Tests.csproj"
           }
         ]
-      },
-      "Kind": "deprecated"
+      }
     },
     {
+      "Kind": "vulnerable",
       "Report": {
         "version": 1,
         "parameters": "--vulnerable --include-transitive",
@@ -791,8 +1013,7 @@
             "path": "tests/Agenda.Tests/Agenda.Tests.csproj"
           }
         ]
-      },
-      "Kind": "vulnerable"
+      }
     }
   ]
 }

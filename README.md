@@ -9,10 +9,10 @@ Agenda is a native Windows 11 calendar flyout for the notification area. It give
 ## What you can do
 
 - Open and close the flyout from the Agenda notification-area icon or with **Ctrl+Alt+A**.
-- Browse months, select a day, and move between nearby days with the compact calendar controls.
+- Browse months and select a day or a whole week with the compact calendar controls.
 - See week numbers using Windows regional rules or switch to ISO 8601 numbering.
 - See which calendars have events on each day through colored dots and segmented color pills.
-- Review the selected day's agenda in a scrollable event list, including an indicator when more events are below.
+- Review a day's events or a weekly agenda grouped by date, and drag the flyout's top edge for more space.
 - Click an event to open its specific source-calendar link. When a source does not provide a deep link, Agenda shows the event details in the flyout.
 - Keep the current month and nearby months cached so returning to them is fast, including while offline.
 
@@ -26,8 +26,8 @@ After Agenda starts, its icon appears in the notification area. If Windows puts 
 
 1. Open Agenda from the tray icon or press **Ctrl+Alt+A**.
 2. Use the previous and next month buttons, or scroll while the pointer is over the calendar grid, to change the visible month. The current month remains available in memory.
-3. Select a date to show its agenda. Use the arrows beside **Today** to move one day at a time, or choose **Today** to return to the current date.
-4. Scroll the agenda list to see every event. **More events below** appears when the list has additional entries.
+3. Select a date or click a week number to show its agenda. The arrows beside **Today** move by day or week to match the selection. Choose **Today** to return to the current date.
+4. Scroll the agenda list to see every event. **More events below** appears when the list has additional entries. Drag the top edge to resize the flyout vertically while keeping the bottom edge anchored. Agenda remembers the height.
 5. Select an event to open its source calendar at that event. If the source does not expose a link, the flyout opens a detailed event view instead.
 
 The calendar uses the first weekday, date formats, time formats, calendar system, and week rule from Windows regional settings. Turn on **Use ISO week numbering** in Settings when you need Monday-based ISO week-years instead.
